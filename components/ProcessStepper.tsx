@@ -9,7 +9,7 @@ export function ProcessStepper() {
   const activeStep = PROCESS_STEPS[activeIndex] ?? PROCESS_STEPS[0];
 
   return (
-    <div className="grid grid-cols-12 gap-gutter-2xl items-start">
+    <div className="grid grid-cols-12 gap-y-gutter-xl gap-x-0 lg:gap-x-gutter-2xl items-start">
       {/* Left Column (45%): Sticky 3:4 Portrait with Overlapping Soft Gold Hairline Frame */}
       <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-28 relative pb-4 pr-4">
         <div

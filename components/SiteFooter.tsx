@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="relative z-10 bg-rich-plum text-warm-white border-t border-soft-gold/30 pt-gutter-2xl pb-24">
       <div className="container-1200 px-gutter-lg flex flex-col gap-gutter-xl">
-        <div className="grid grid-cols-12 gap-gutter-xl">
+        <div className="grid grid-cols-12 gap-y-gutter-xl gap-x-0 md:gap-x-gutter-xl">
           {/* Column 1: Brand + Social */}
           <div className="col-span-12 md:col-span-4 flex flex-col gap-gutter-xs">
             <Link

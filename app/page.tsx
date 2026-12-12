@@ -119,7 +119,7 @@ export default function HomePage() {
 
         <div className="relative z-10 container-1200 px-gutter-lg flex flex-col gap-24">
           {/* Row 1: 60% Photo Left with Overlapping 1:1 Floral Crop / 40% Editorial Copy Right */}
-          <div className="grid grid-cols-12 gap-gutter-xl items-center">
+          <div className="grid grid-cols-12 gap-y-gutter-xl gap-x-0 lg:gap-x-gutter-xl items-center">
             <div className="col-span-12 lg:col-span-7 relative pb-6 pr-4">
               <figure className="overflow-hidden rounded-media border border-soft-gold/50 shadow-lg">
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -166,7 +166,7 @@ export default function HomePage() {
           </div>
 
           {/* Row 2: 40% Editorial Copy Left / 60% Photo Right with Overlapping 1:1 Cake Detail Crop */}
-          <div className="grid grid-cols-12 gap-gutter-xl items-center">
+          <div className="grid grid-cols-12 gap-y-gutter-xl gap-x-0 lg:gap-x-gutter-xl items-center">
             <div className="col-span-12 lg:col-span-5 flex flex-col items-start gap-gutter-md order-2 lg:order-1">
               <span className="font-body text-label-md text-warm-rosewood uppercase tracking-widest">
                 Bespoke Details · Ready Early

@@ -147,7 +147,7 @@ export default function EventsPage() {
               aria-label="Breadcrumb"
               className="flex items-center gap-gutter-xs font-body text-label-md text-warm-white uppercase tracking-widest"
             >
-              <Link href="/" className="hover:underline">
+              <Link href="/" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
                 Home
               </Link>
               <span aria-hidden="true">/</span>

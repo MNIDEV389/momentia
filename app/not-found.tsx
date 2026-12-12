@@ -44,7 +44,7 @@ export default function NotFound() {
         </div>
         <nav aria-label="Popular pages" className="flex flex-wrap justify-center gap-x-gutter-lg gap-y-gutter-xs pt-gutter-md">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="font-body text-body-md text-rich-plum underline underline-offset-4 decoration-soft-gold">
+            <Link key={l.href} href={l.href} className="inline-flex items-center min-h-11 font-body text-body-md text-rich-plum underline underline-offset-4 decoration-soft-gold">
               {l.label}
             </Link>
           ))}

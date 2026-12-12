@@ -75,7 +75,7 @@ export function ContactFormClient() {
           onChange={(e) => setName(e.target.value)}
           placeholder="Your full name"
           required
-          className="h-12 bg-warm-white border border-soft-gold/60 rounded-sm px-gutter-md font-body text-body-md text-rich-plum"
+          className="h-12 bg-warm-white border border-soft-gold/55 rounded-xl outline-none transition-colors focus:border-rich-plum/60 focus:ring-2 focus:ring-dusty-rose/40 px-gutter-md font-body text-body-md text-rich-plum"
         />
       </div>
 
@@ -91,7 +91,7 @@ export function ContactFormClient() {
           onChange={(e) => setPhone(e.target.value)}
           placeholder="+91 98XXX XXXXX"
           required
-          className="h-12 bg-warm-white border border-soft-gold/60 rounded-sm px-gutter-md font-body text-body-md text-rich-plum tabular-nums"
+          className="h-12 bg-warm-white border border-soft-gold/55 rounded-xl outline-none transition-colors focus:border-rich-plum/60 focus:ring-2 focus:ring-dusty-rose/40 px-gutter-md font-body text-body-md text-rich-plum tabular-nums"
         />
       </div>
 
@@ -104,7 +104,7 @@ export function ContactFormClient() {
           value={occasion}
           onChange={(e) => setOccasion(e.target.value)}
           required
-          className="h-12 bg-warm-white border border-soft-gold/60 rounded-sm px-gutter-md font-body text-body-md text-rich-plum"
+          className="h-12 bg-warm-white border border-soft-gold/55 rounded-xl outline-none transition-colors focus:border-rich-plum/60 focus:ring-2 focus:ring-dusty-rose/40 px-gutter-md font-body text-body-md text-rich-plum"
         >
           <option value="">Select occasion</option>
           {ENQUIRY_OCCASIONS.map((item) => (
@@ -125,7 +125,7 @@ export function ContactFormClient() {
           value={date}
           disabled={flexibleDate}
           onChange={(e) => setDate(e.target.value)}
-          className="h-12 bg-warm-white border border-soft-gold/60 rounded-sm px-gutter-md font-body text-body-md text-rich-plum disabled:opacity-55 disabled:bg-soft-linen/60"
+          className="h-12 bg-warm-white border border-soft-gold/55 rounded-xl outline-none transition-colors focus:border-rich-plum/60 focus:ring-2 focus:ring-dusty-rose/40 px-gutter-md font-body text-body-md text-rich-plum disabled:opacity-55 disabled:bg-soft-linen/60"
         />
         <label className="inline-flex items-center gap-gutter-xs font-body text-body-md text-rich-plum/85 cursor-pointer select-none">
           <input
@@ -149,7 +149,7 @@ export function ContactFormClient() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="At home or private venue, guest count, mood ideas..."
-          className="bg-warm-white border border-soft-gold/60 rounded-sm p-gutter-md font-body text-body-md text-rich-plum"
+          className="bg-warm-white border border-soft-gold/55 rounded-xl outline-none transition-colors focus:border-rich-plum/60 focus:ring-2 focus:ring-dusty-rose/40 p-gutter-md font-body text-body-md text-rich-plum"
         />
       </div>
 

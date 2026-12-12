@@ -46,11 +46,11 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
               aria-label="Breadcrumb"
               className="flex items-center gap-gutter-xs font-body text-label-md text-soft-linen"
             >
-              <Link href="/" className="hover:underline">
+              <Link href="/" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
                 Home
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/events" className="hover:underline">
+              <Link href="/events" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
                 Events
               </Link>
               <span aria-hidden="true">/</span>
@@ -192,7 +192,7 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
       <section id="timeline" className="relative overflow-hidden bg-warm-white py-section-lg">
         <div className="container-1200 px-gutter-lg">
           {config.middleSection.type === 'spec-sheet' && (
-            <div className="grid grid-cols-12 gap-gutter-2xl items-center">
+            <div className="grid grid-cols-12 gap-y-gutter-xl gap-x-0 lg:gap-x-gutter-2xl items-center">
               <div className="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-body text-label-md text-warm-rosewood uppercase tracking-widest">

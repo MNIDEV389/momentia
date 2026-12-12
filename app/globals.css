@@ -134,6 +134,21 @@
   );
 }
 
+/* On phones the text sits over the whole photo, so darken it top to bottom instead. */
+@media (max-width: 1023px) {
+  .hero-left-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(45, 27, 48, 0.5) 0%,
+      rgba(45, 27, 48, 0.7) 45%,
+      rgba(45, 27, 48, 0.82) 100%
+    );
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 .hero-heading-shadow {
   text-shadow: 0 2px 16px rgba(45, 27, 48, 0.55);
 }
