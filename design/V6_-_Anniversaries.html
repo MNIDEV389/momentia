@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V6 - Anniversaries | THE MOMENTIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a07b110b942d414d===../../design-systems/v6-quiet-luxury/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#FDFAF6',
+        'ivory': '#FDFAF6',
+        'soft-linen': '#F5EDE3',
+        'cream': '#F5EDE3',
+        'almond': '#F5EDE3',
+        'rich-plum': '#2D1B30',
+        'plum': '#2D1B30',
+        'warm-rosewood': '#9E4B5E',
+        'rose-plum': '#9E4B5E',
+        'dusty-rose': '#D4A0A7',
+        'sage-mist': '#C5D1C8',
+        'soft-gold': '#BFA87A',
+        'gold': '#BFA87A',
+        'warm-taupe': '#A89B8C',
+        'primary': '#2D1B30',
+        'on-primary': '#FDFAF6',
+        'surface': '#FDFAF6',
+        'on-surface': '#2D1B30',
+      },
+      borderRadius: {
+        'card': '16px',
+        'media': '14px',
+        'sm': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant Garamond"', 'serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '78px', letterSpacing: '-0.75px', fontWeight: '300' }],
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .container-1200 { max-width: 1200px; margin-left: auto; margin-right: auto; width: 100%; }
+    .frosted-glass {
+      background: rgba(253, 250, 246, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(191, 168, 122, 0.45);
+      box-shadow: 0 12px 32px rgba(45, 27, 48, 0.08);
+    }
+    .luxury-card {
+      background: #FDFAF6;
+      border: 1px solid rgba(191, 168, 122, 0.45);
+      box-shadow: 0 12px 32px rgba(45, 27, 48, 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(45, 27, 48, 0.12);
+      border-color: #BFA87A;
+    }
+    .nav-frosted {
+      background: rgba(253, 250, 246, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(191, 168, 122, 0.35);
+    }
+    .hero-left-scrim {
+      background: linear-gradient(90deg, rgba(45, 27, 48, 0.78) 0%, rgba(45, 27, 48, 0.45) 38%, rgba(45, 27, 48, 0) 62%);
+    }
+    .photo-champagne { filter: sepia(0.06) contrast(0.97) brightness(1.02) saturate(0.95); }
+    .blossom-branch-lg { width: 640px; height: 640px; }
+    a, button { transition: all 0.22s ease; }
+    article img, figure img { transition: transform 0.5s ease; }
+    article:hover img, figure:hover img { transform: scale(1.04); }
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: #BFA87A !important;
+      box-shadow: 0 0 0 3px rgba(191, 168, 122, 0.28) !important;
+    }
+    header nav a:hover, header nav button:hover { color: #9E4B5E; }
+    a.bg-rich-plum:hover, button.bg-rich-plum:hover {
+      background-color: #422847 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(45, 27, 48, 0.24);
+    }
+    .btn-sage:hover { background-color: #B2C2B6 !important; transform: translateY(-1px); }
+  </style>
+</head>
+<body class="bg-warm-white text-rich-plum font-body antialiased selection:bg-soft-linen selection:text-rich-plum">
+  <div class="relative min-h-screen overflow-hidden bg-warm-white flex flex-col">
+
+    <!-- Sticky Frosted-Glass Header -->
+    <header id="v6-nav" class="fixed top-0 inset-x-0 z-50 nav-frosted">
+      <div class="container-1200 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../momentia-v6-blossom-editorial/MomentiaV6BlossomEditorial.html" class="flex items-center gap-gutter-sm min-h-11 px-gutter-xs rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rich-plum shrink-0">
+          <span class="w-8 h-8 rounded-full bg-warm-white overflow-hidden border border-soft-gold/70" aria-hidden="true"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVeUC0MICykhQKlUmO4BotV5en1DpXqb1ataNc0I8SSVdBPn1I3FcIteN9w3XAPX_d7mBL-RPPA1H9DB8ZOZ9jBYbQrKTWGtbGpoH22pwNDZLYYRVgKy0RVE6vKG_qeFCHRE6HD6zgSgxDpO22TKHC1sCiECl7FGD_opGoLp-3xl2yXYK5pcc0mJelzZ9BC2H5PjFIvcxMd0JxuRRz5o82rJMi-HeV-PrkM5D83nGe0aw5ZBvm1SWAPA" alt aria-hidden="true" class="w-full h-full object-cover scale-125" data-stitch-original-src="3e79873bac1a983d===../../images/momentia_emblem.png"></span>
+          <span data-design-text-token="headline-md" class="font-headline font-semibold text-headline-md text-rich-plum tracking-wide leading-none">THE MOMENTIA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../momentia-v6-blossom-editorial/MomentiaV6BlossomEditorial.html" data-design-text-token="label-lg" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum">Home</a>
+          <div class="relative">
+            <div class="inline-flex items-center gap-1">
+              <a href="../v6-page-events/V6PageEvents.html" data-design-text-token="label-lg" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum">Events</a>
+              <button id="events-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Events menu" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rich-plum rounded-full px-1">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+            <div id="events-dropdown" hidden class="absolute left-0 mt-gutter-sm w-60 luxury-card rounded-card p-gutter-sm flex flex-col gap-gutter-xs">
+              <a href="../v6-page-events/V6PageEvents.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md font-semibold text-rich-plum hover:bg-soft-linen">All Events</a>
+              <span data-design-text-token="label-md" class="px-gutter-md pt-gutter-xs font-body text-label-md text-rich-plum/80 uppercase tracking-widest">Highlights</span>
+              <a href="../v6-page-birthdays/V6PageBirthdays.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Birthdays</a>
+              <a href="../v6-page-anniversaries/V6PageAnniversaries.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Anniversaries</a>
+              <a href="../v6-page-baby-showers/V6PageBabyShowers.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Baby Showers</a>
+              <a href="../v6-page-family-celebrations/V6PageFamilyCelebrations.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Family Celebrations</a>
+              <div class="border-t border-soft-gold/40 my-gutter-xs"></div>
+              <span data-design-text-token="label-md" class="px-gutter-md pt-gutter-xs font-body text-label-md text-rich-plum/80 uppercase tracking-widest">More</span>
+              <a href="../v6-page-weddings/V6PageWeddings.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Weddings</a>
+              <a href="../v6-page-corporate-dinners/V6PageCorporateDinners.html" data-design-text-token="body-md" class="min-h-11 flex items-center px-gutter-md rounded-sm font-body text-body-md text-rich-plum hover:bg-soft-linen">Corporate and Dinners</a>
+            </div>
+          </div>
+          <a href="../v6-page-why-choose-us/V6PageWhyChooseUs.html" data-design-text-token="label-lg" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum">Why Choose Us</a>
+          <a href="../v6-page-about-us/V6PageAboutUs.html" data-design-text-token="label-lg" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum">About Us</a>
+        </nav>
+
+        <a href="../v6-page-contact/V6PageContact.html" class="min-h-11 inline-flex items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg shrink-0">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-dusty-rose" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.46 16.05C17.22 16.72 16.07 17.33 15.52 17.41C15.02 17.49 14.39 17.52 13.7 17.3C13.28 17.16 12.74 16.98 12.06 16.69C9.17 15.44 7.28 12.53 7.14 12.34C6.99 12.15 5.96 10.77 5.96 9.35C5.96 7.93 6.7 7.23 6.97 6.94C7.23 6.65 7.55 6.58 7.75 6.58C7.95 6.58 8.14 6.58 8.31 6.59C8.49 6.6 8.73 6.52 8.97 7.09C9.21 7.67 9.79 9.09 9.86 9.24C9.93 9.39 9.98 9.56 9.89 9.75C9.8 9.94 9.75 10.06 9.6 10.23C9.46 10.4 9.3 10.61 9.17 10.74C9.03 10.88 8.88 11.04 9.05 11.33C9.22 11.62 9.8 12.57 10.66 13.34C11.77 14.33 12.7 14.64 12.99 14.78C13.28 14.92 13.45 14.9 13.62 14.71C13.79 14.52 14.36 13.84 14.56 13.55C14.76 13.26 14.96 13.31 15.23 13.41C15.5 13.51 16.95 14.22 17.24 14.37C17.53 14.52 17.73 14.59 17.8 14.71C17.87 14.83 17.87 15.38 17.46 16.05Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Contact</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 pt-section-md">
+
+      <!-- (1) Full-Width Photo Hero -->
+      <section class="relative min-h-[75vh] flex items-center pt-28 pb-section-lg overflow-hidden bg-rich-plum">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC87J5xpEEbkZPdO8-EZZp75ru9qkI9Yt7kOFjweXxlM1hx7eF_nmI60D8X85O6RM3SNu1s0S4O1jl_N6aURJP0lHWtCf_FIxlLf4ck2D35senv5vCXyjPRBx7q3T__5wdADKB7N3jo360gkncyhoPLUk4nfc9cMFtk7_rH02FwAkq7vLUxW2AuN759_OPPjb6LeDC2lKsxd_W_mTlaql8OWvJWIDxqC9p-An7gVJAl-BeaDMKAJMMEcRRhA" alt="Candlelit anniversary table for two" class="photo-champagne absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="542b2081e28492e7===../../images/card_anniversaries.jpg">
+        <div class="absolute inset-0 hero-left-scrim z-[3]"></div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXtyBBprrhptN85pw_7OwDK98Ho83UfxQ5D8gYi1B1ez0JSzccXzPPstG6lUop9yzMB_Ln9PWa5l8_C65KVjUXQPQv_uaaix70t-SQe-eYZEO3QGXoQ-s2pthgAEBxWVMgbsybDYTDs58GaK4eOxS2mPskhzDlJVxmYsbl7H-I71YaPOsN5gh6fGp2j-I9e9s-fwHodfEa3mIjb8CGXfzq6dLgLSwgZOootfvswzu02j3XGIZlqNauidY_exiukZM" alt aria-hidden="true" class="pointer-events-none absolute -top-12 -left-16 blossom-branch-lg object-contain mix-blend-multiply opacity-50 z-[2]" data-stitch-original-src="9fd998c75344c0d0===../../images/blossom_corner_branch.jpg">
+
+        <div class="relative z-10 container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg">
+          <div style="text-shadow: 0 1px 12px rgba(45, 27, 48, 0.6);" class="col-span-12 lg:col-span-7 flex flex-col items-start gap-gutter-md">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-label-md text-soft-linen">
+              <a href="../momentia-v6-blossom-editorial/MomentiaV6BlossomEditorial.html" class="hover:underline">Home</a><span>/</span><a href="../v6-page-events/V6PageEvents.html" class="hover:underline">Events</a><span>/</span><span class="text-warm-white">Anniversaries</span>
+            </nav>
+
+            <h1 data-design-text-token="display-xl" class="font-headline font-light text-display-xl text-warm-white text-balance">
+              <span class="block font-body text-label-md text-soft-linen uppercase tracking-widest mb-gutter-sm">Intimate anniversaries · home and venue</span>
+              Still <span class="italic font-normal text-soft-linen">choosing</span> each other.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-warm-white">
+              Candlelit tables, silver &amp; golden jubilees, and wax-sealed tributes.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#anniversary-form" class="h-12 inline-flex items-center justify-center bg-warm-white text-rich-plum border border-soft-gold/60 px-gutter-xl rounded-full font-body text-label-lg hover:bg-soft-linen">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Plan My Celebration</span>
+              </a>
+              <a href="https://wa.me/919343779264" class="h-12 inline-flex items-center justify-center bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">WhatsApp Us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- (2) 6 Photo Settings in Uniform 3-Per-Row 4:3 Grid -->
+      <section id="themes" class="relative overflow-hidden bg-soft-linen py-section-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXtyBBprrhptN85pw_7OwDK98Ho83UfxQ5D8gYi1B1ez0JSzccXzPPstG6lUop9yzMB_Ln9PWa5l8_C65KVjUXQPQv_uaaix70t-SQe-eYZEO3QGXoQ-s2pthgAEBxWVMgbsybDYTDs58GaK4eOxS2mPskhzDlJVxmYsbl7H-I71YaPOsN5gh6fGp2j-I9e9s-fwHodfEa3mIjb8CGXfzq6dLgLSwgZOootfvswzu02j3XGIZlqNauidY_exiukZM" alt aria-hidden="true" class="pointer-events-none absolute -bottom-16 -right-12 w-[1360px] h-[1360px] max-w-none object-contain mix-blend-multiply opacity-60 -scale-x-100 -scale-y-100 z-0" data-stitch-original-src="9fd998c75344c0d0===../../images/blossom_corner_branch.jpg">
+        <div class="relative z-10 container-1200 px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-12 gap-gutter-lg items-end">
+            <div class="col-span-12 lg:col-span-8">
+              <h2 data-design-text-token="display-md" class="font-headline font-semibold text-display-md text-rich-plum">
+                Six anniversary <span class="italic font-normal text-warm-rosewood">settings</span>
+              </h2>
+            </div>
+            <div class="col-span-12 lg:col-span-4 lg:text-right">
+              <a href="#gallery" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum underline underline-offset-4 hover:opacity-75">Explore setups →</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDC87J5xpEEbkZPdO8-EZZp75ru9qkI9Yt7kOFjweXxlM1hx7eF_nmI60D8X85O6RM3SNu1s0S4O1jl_N6aURJP0lHWtCf_FIxlLf4ck2D35senv5vCXyjPRBx7q3T__5wdADKB7N3jo360gkncyhoPLUk4nfc9cMFtk7_rH02FwAkq7vLUxW2AuN759_OPPjb6LeDC2lKsxd_W_mTlaql8OWvJWIDxqC9p-An7gVJAl-BeaDMKAJMMEcRRhA" alt="Candlelit Dinner" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="542b2081e28492e7===../../images/card_anniversaries.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Candlelit Dinner</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Beeswax tapers and blush roses at home.</p>
+            </article>
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBSe6tYvshGNt-dJZ88Nz0rn1L-DPIDQivHrigKEZQ97Diq3TpLxGsH0hTNfTl2ssd0ekh-lSsUnsvf1RHwU6Yzj8BMH0bjNuGzCQx9EmgMmkVXJfIp5Kj-NR3oVESO-McuKj92UrkauVzOmjas3_SfCrb8dz7rOObOppf7PqoUkqrpIoIlSzks_g80vtVqxU3DHoKrS0VTAW7TlY4XJSlSpMJe8TIVC2uFxvKKVefggfHvwElnGD5Vtw6sp-Hg1w" alt="Silver 25th Jubilee table" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="806e962cd733d982===../../images/blossom_detail_table.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Silver 25th</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Cream florals and framed wedding memories.</p>
+            </article>
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBiqWBvRgI4C3dEp03ieGgse2yUdOrVmTAkpKiOfaeVvJ09cSrE1eiKY09x_g8b12oJod-nNoc0bg7jI69UB-VPgWgerY18bEt9WRFo7fT12NmFwIlkoCluvPBjFJs1P_cJ_ojreng9V6Zw_hGSu5MY7dKTiCcpdujGH-hjFU_rqiYx8AiogsH-9PwMLmV96eGwp9pP6_zAO5qYOvut9PMx5Qg83DR9rm6W52PHelv0SRPv7346EaGpvjo" alt="Golden 50th family dinner" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="fb8dae6448918c00===../../images/card_milestones.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Golden 50th</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Heirloom arches and multi-generational dining.</p>
+            </article>
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAFY0oeefi3BUajkBPa2CKHeWGZmsJjBJGTXIsfTRstT6bJnfWLZFl-W5ujiP6JF59HftzIO-UmGwDhP71fLv1SgPAxSlh4NFnQsrC-VvAqd_d3hEa28I5hQcGuVcXMrNdYChOYbbn3Geftro_C85qSMucvILBTk7e_hhvTZgmVHJkCkI0gMZBIkcn2O6zgMiYh-fw-0KlpCDzbZvuctDX9gUGznAW9qyRuclWTK05Wdp_2GXlBv-qtgnGXwM035fCe" alt="Vow Renewal floral canopy" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="5900b375873521ff===../../images/blossom_detail_florals.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Vow Renewal</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Blossom canopy and cotton-paper vow cards.</p>
+            </article>
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB2hspRgj8yLxA8KI4TmjypEwMg3jpFWPRLV3I0xZKymt2GeSIQP7zB4jOWwr1QyS-L5O23L8A_EkBbrYWrMRTAQ-v-xJc8an0k0IFrc4si1fMf3qcsr16XyuBpUERpNCcfa6L7Ng9_2U4CKqa6Zg7-6a8ig-pIn-Ck0no1qHkrczuX31NxWlvZ2qKA30c6ccCLdQLeXhZyQCHsu3Nlq8UgaDYE8s4TRV_p2Nw2sRcBYpVk_9k_-jLFCayVMw" alt="Memory Wall with fairy lights" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="f4817fa237a74cc0===../../images/decor_memory_wall.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Memory Wall</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Linen ribbons, photos, and warm fairy lights.</p>
+            </article>
+            <article class="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="aspect-[4/3] overflow-hidden rounded-media"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBGjCBvhLYHkP7udiH0zB2ZgT7NubycAfU9ScQVCC6gvpYqg2wuqY8z_l_RdcytGkmEUtYOi-5P4VhtFhQcANOD5wq4kO4PpSWnVJutIT0S6H1K2vFGFCYptWuabKkTx19V0eG7qe0CrX3ZCgs2Iway0BCLhRjwKwF5KH4-zvHv132oNKvqac_zHfyFHjSTpOJLbV99wRGfkMCu6EvOwcy6wPaO-vHkpWZGw53V0e3hSrY6bHU3ETQ" alt="Rooftop Surprise twilight canopy" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="3aa12c9dcf567591===../../images/promise_venue.jpg"></div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-rich-plum">Rooftop Surprise</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Twilight terrace canopy and acoustic playlist.</p>
+            </article>
+          </div>
+
+          <!-- CRO Strip -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-soft-linen border border-soft-gold/40 rounded-card p-gutter-lg">
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-rich-plum">Plan an evening just for the two of you—or the whole family.</p>
+            <a href="https://wa.me/919343779264" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum underline underline-offset-4 hover:opacity-75">Ask a planner on WhatsApp →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Width Image Band -->
+      <section class="relative w-full h-80 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2hspRgj8yLxA8KI4TmjypEwMg3jpFWPRLV3I0xZKymt2GeSIQP7zB4jOWwr1QyS-L5O23L8A_EkBbrYWrMRTAQ-v-xJc8an0k0IFrc4si1fMf3qcsr16XyuBpUERpNCcfa6L7Ng9_2U4CKqa6Zg7-6a8ig-pIn-Ck0no1qHkrczuX31NxWlvZ2qKA30c6ccCLdQLeXhZyQCHsu3Nlq8UgaDYE8s4TRV_p2Nw2sRcBYpVk_9k_-jLFCayVMw" alt="Romantic anniversary memory wall with warm fairy lights" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="f4817fa237a74cc0===../../images/decor_memory_wall.jpg">
+        <div class="absolute bottom-gutter-xl inset-x-0">
+          <div class="container-1200 px-gutter-lg">
+            <p data-design-text-token="display-md" class="inline-block bg-white border border-soft-gold/45 shadow-md rounded-card px-gutter-xl py-gutter-sm font-headline text-display-md text-rich-plum">Every year framed in <span class="italic font-normal text-warm-rosewood">warm</span> light.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- (3) Featured Surprise Banner -->
+      <section id="surprise" class="relative overflow-hidden bg-warm-white py-section-lg">
+        <div class="container-1200 px-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-12 gap-gutter-lg items-center bg-soft-linen border border-soft-gold/40 rounded-card p-gutter-lg">
+            <div class="col-span-12 md:col-span-5 aspect-[4/3] overflow-hidden rounded-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6aP05uATp2HiXlQU7oiRNIf1msahaK2VezuMd78xPAh2LWp6jwJz0P6i84RUPNJNzwGpMhWpYEfFunjo_2AGkfsKFcWaLNFIdmIQNG-hKWVHizj3-XiukvcFDb0VCJj2_hZuH-C8updeW4phIEVXFIj83FLlqNb9IhRssaqgYhk66rlguKdCqki-kIPty4PKrsdhAcKdeoenPaGxGmFwPdbryI22Zs7FGqGxfMWYCtQWiO7rarh81IETg" alt="Wax-sealed anniversary keepsake letters" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="bea4c6fada01be80===../../images/promise_surprise.jpg">
+            </div>
+            <div class="col-span-12 md:col-span-7 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-rich-plum/80 uppercase tracking-widest">Ready 80 Minutes Before</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-rich-plum">Keepsakes crafted around your years</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85">Wax-sealed letters from family, restored wedding portraits, and acoustic cues.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- (4) Uniform 3-Per-Row 4:3 Photo Gallery (Max 6) -->
+      <section id="gallery" class="relative overflow-hidden bg-soft-linen py-section-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCXtyBBprrhptN85pw_7OwDK98Ho83UfxQ5D8gYi1B1ez0JSzccXzPPstG6lUop9yzMB_Ln9PWa5l8_C65KVjUXQPQv_uaaix70t-SQe-eYZEO3QGXoQ-s2pthgAEBxWVMgbsybDYTDs58GaK4eOxS2mPskhzDlJVxmYsbl7H-I71YaPOsN5gh6fGp2j-I9e9s-fwHodfEa3mIjb8CGXfzq6dLgLSwgZOootfvswzu02j3XGIZlqNauidY_exiukZM" alt aria-hidden="true" class="pointer-events-none absolute -bottom-16 -right-12 w-[880px] h-[880px] max-w-none object-contain mix-blend-multiply opacity-45 -scale-x-100 -scale-y-100 z-0" data-stitch-original-src="9fd998c75344c0d0===../../images/blossom_corner_branch.jpg">
+        <div class="relative z-10 container-1200 px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <h2 data-design-text-token="display-md" class="font-headline font-semibold text-display-md text-rich-plum">
+              Anniversary <span class="italic font-normal text-warm-rosewood">evenings</span> gallery
+            </h2>
+            <a href="https://wa.me/919343779264" class="min-h-11 inline-flex items-center font-body text-label-lg text-rich-plum underline underline-offset-4 hover:opacity-75">Ask a planner on WhatsApp →</a>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-start">
+            <!-- 3 Detail Frames (Left) -->
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg">
+              <figure class="overflow-hidden rounded-media border border-soft-gold/60 shadow-md bg-warm-white">
+                <div class="aspect-[16/10] overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2hspRgj8yLxA8KI4TmjypEwMg3jpFWPRLV3I0xZKymt2GeSIQP7zB4jOWwr1QyS-L5O23L8A_EkBbrYWrMRTAQ-v-xJc8an0k0IFrc4si1fMf3qcsr16XyuBpUERpNCcfa6L7Ng9_2U4CKqa6Zg7-6a8ig-pIn-Ck0no1qHkrczuX31NxWlvZ2qKA30c6ccCLdQLeXhZyQCHsu3Nlq8UgaDYE8s4TRV_p2Nw2sRcBYpVk_9k_-jLFCayVMw" alt="Anniversary ribbon memory wall" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="f4817fa237a74cc0===../../images/decor_memory_wall.jpg">
+                </div>
+              </figure>
+              <div class="grid grid-cols-2 gap-gutter-lg items-center">
+                <figure class="overflow-hidden rounded-media border border-soft-gold/60 shadow-md bg-warm-white">
+                  <div class="aspect-[3/4] overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSe6tYvshGNt-dJZ88Nz0rn1L-DPIDQivHrigKEZQ97Diq3TpLxGsH0hTNfTl2ssd0ekh-lSsUnsvf1RHwU6Yzj8BMH0bjNuGzCQx9EmgMmkVXJfIp5Kj-NR3oVESO-McuKj92UrkauVzOmjas3_SfCrb8dz7rOObOppf7PqoUkqrpIoIlSzks_g80vtVqxU3DHoKrS0VTAW7TlY4XJSlSpMJe8TIVC2uFxvKKVefggfHvwElnGD5Vtw6sp-Hg1w" alt="Ivory linen anniversary table" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="806e962cd733d982===../../images/blossom_detail_table.jpg">
+                  </div>
+                </figure>
+                <figure class="overflow-hidden rounded-media border border-soft-gold/60 shadow-md bg-warm-white">
+                  <div class="aspect-[3/4] overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6aP05uATp2HiXlQU7oiRNIf1msahaK2VezuMd78xPAh2LWp6jwJz0P6i84RUPNJNzwGpMhWpYEfFunjo_2AGkfsKFcWaLNFIdmIQNG-hKWVHizj3-XiukvcFDb0VCJj2_hZuH-C8updeW4phIEVXFIj83FLlqNb9IhRssaqgYhk66rlguKdCqki-kIPty4PKrsdhAcKdeoenPaGxGmFwPdbryI22Zs7FGqGxfMWYCtQWiO7rarh81IETg" alt="Wax-sealed anniversary letters" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="bea4c6fada01be80===../../images/promise_surprise.jpg">
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <!-- 1 Large Hero Feature Slide (Right, above blossom) -->
+            <figure class="col-span-12 lg:col-span-7 overflow-hidden rounded-media border border-soft-gold/60 shadow-lg bg-warm-white">
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC87J5xpEEbkZPdO8-EZZp75ru9qkI9Yt7kOFjweXxlM1hx7eF_nmI60D8X85O6RM3SNu1s0S4O1jl_N6aURJP0lHWtCf_FIxlLf4ck2D35senv5vCXyjPRBx7q3T__5wdADKB7N3jo360gkncyhoPLUk4nfc9cMFtk7_rH02FwAkq7vLUxW2AuN759_OPPjb6LeDC2lKsxd_W_mTlaql8OWvJWIDxqC9p-An7gVJAl-BeaDMKAJMMEcRRhA" alt="Candlelit couple dinner" class="w-full h-full photo-champagne object-cover" data-stitch-original-src="542b2081e28492e7===../../images/card_anniversaries.jpg">
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- (5) 3 Specific FAQs + Unified Form -->
+      <section id="anniversary-form" class="relative overflow-hidden bg-warm-white py-section-lg">
+        <div class="container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg items-start">
+          <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-rich-plum">Anniversary FAQs</h2>
+            <details class="luxury-card rounded-card p-gutter-md"><summary data-design-text-token="title-lg" class="font-body text-title-lg text-rich-plum cursor-pointer">Can we plan a quiet dinner for two?</summary><p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85 pt-gutter-xs">Yes, many couples host on their balcony or dining room.</p></details>
+            <details class="luxury-card rounded-card p-gutter-md"><summary data-design-text-token="title-lg" class="font-body text-title-lg text-rich-plum cursor-pointer">Can you arrange a private venue?</summary><p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85 pt-gutter-xs">Yes, we arrange private dining rooms and catering.</p></details>
+            <details class="luxury-card rounded-card p-gutter-md"><summary data-design-text-token="title-lg" class="font-body text-title-lg text-rich-plum cursor-pointer">How do you keep a surprise secret?</summary><p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/85 pt-gutter-xs">Everything is staged 80 minutes before your partner arrives.</p></details>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6 luxury-card rounded-card p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-rich-plum">Plan Your Anniversary</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-rich-plum/80 tabular-nums">Intimate home gatherings begin at ₹8,983. One coordinator. No package lock-in.</p>
+            <form id="anniv-form" class="flex flex-col gap-gutter-md">
+              <select id="anniv-setting" class="h-12 bg-warm-white border border-plum/20 rounded-sm px-gutter-md font-body text-body-md text-rich-plum focus:outline-none focus:border-plum focus-visible:ring-2 focus-visible:ring-primary" required>
+                <option value>Select occasion</option>
+                <option value="Birthdays">Birthdays</option>
+                <option value="Anniversaries" selected>Anniversaries</option>
+                <option value="Baby Showers">Baby Showers</option>
+                <option value="Family Celebrations">Family Celebrations</option>
+                <option value="Weddings">Weddings</option>
+                <option value="Corporate Events">Corporate Events</option>
+                <option value="Dinner Parties">Dinner Parties</option>
+                <option value="Housewarming">Housewarming</option>
+                <option value="Festive Celebrations">Festive Celebrations</option>
+                <option value="Proposals">Proposals</option>
+              </select>
+              <div class="flex flex-col gap-gutter-xs">
+                <input id="anniv-date" type="date" class="h-12 bg-warm-white border border-plum/20 rounded-sm px-gutter-md font-body text-body-md text-rich-plum focus:outline-none focus:border-plum focus-visible:ring-2 focus-visible:ring-primary" required>
+                <label class="inline-flex items-center gap-gutter-xs font-body text-body-md text-rich-plum/85 cursor-pointer"><input type="checkbox" class="flexible-date-toggle rounded border-plum/30 text-rich-plum focus:ring-plum"><span>Date is flexible</span></label>
+              </div>
+              <input id="anniv-phone" type="tel" placeholder="Your mobile number" class="h-12 bg-warm-white border border-plum/20 rounded-sm px-gutter-md font-body text-body-md text-rich-plum focus:outline-none focus:border-plum focus-visible:ring-2 focus-visible:ring-primary" required>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button type="submit" class="h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Plan My Celebration</span>
+                </button>
+                <a href="tel:9343779264" class="h-12 inline-flex items-center justify-center bg-dusty-rose/40 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg tabular-nums">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Call 9343779264</span>
+                </a>
+                <a href="https://wa.me/919343779264" class="h-12 inline-flex items-center justify-center bg-sage-mist text-rich-plum px-gutter-xl rounded-full font-body text-label-lg">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">WhatsApp Us</span>
+                </a>
+              </div>
+            </form>
+            <div id="anniv-confirmation" hidden class="bg-soft-linen border border-soft-gold/40 rounded-sm p-gutter-md text-rich-plum">
+              <p id="anniv-confirmation-text" data-design-text-token="body-md" class="font-body text-body-md text-rich-plum"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore Other Events -->
+      <section id="other-events" class="bg-soft-linen py-gutter-xl border-t border-soft-gold/35">
+        <div class="container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg">
+          <a href="../v6-page-birthdays/V6PageBirthdays.html" class="col-span-12 md:col-span-4 luxury-card rounded-card p-gutter-lg flex items-center justify-between"><span data-design-text-token="headline-md" class="font-headline italic text-headline-md text-rich-plum">Birthdays</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a href="../v6-page-baby-showers/V6PageBabyShowers.html" class="col-span-12 md:col-span-4 luxury-card rounded-card p-gutter-lg flex items-center justify-between"><span data-design-text-token="headline-md" class="font-headline italic text-headline-md text-rich-plum">Baby Showers</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a href="../v6-page-family-celebrations/V6PageFamilyCelebrations.html" class="col-span-12 md:col-span-4 luxury-card rounded-card p-gutter-lg flex items-center justify-between"><span data-design-text-token="headline-md" class="font-headline italic text-headline-md text-rich-plum">Family Celebrations</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom-Right WhatsApp Button -->
+    <a href="https://wa.me/919343779264" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-40 h-12 inline-flex items-center gap-gutter-sm bg-rich-plum/95 backdrop-blur-md text-warm-white px-gutter-lg rounded-full shadow-xl border border-soft-gold font-body text-label-lg hover:bg-rich-plum">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-soft-gold shrink-0" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.46 16.05C17.22 16.72 16.07 17.33 15.52 17.41C15.02 17.49 14.39 17.52 13.7 17.3C13.28 17.16 12.74 16.98 12.06 16.69C9.17 15.44 7.28 12.53 7.14 12.34C6.99 12.15 5.96 10.77 5.96 9.35C5.96 7.93 6.7 7.23 6.97 6.94C7.23 6.65 7.55 6.58 7.75 6.58C7.95 6.58 8.14 6.58 8.31 6.59C8.49 6.6 8.73 6.52 8.97 7.09C9.21 7.67 9.79 9.09 9.86 9.24C9.93 9.39 9.98 9.56 9.89 9.75C9.8 9.94 9.75 10.06 9.6 10.23C9.46 10.4 9.3 10.61 9.17 10.74C9.03 10.88 8.88 11.04 9.05 11.33C9.22 11.62 9.8 12.57 10.66 13.34C11.77 14.33 12.7 14.64 12.99 14.78C13.28 14.92 13.45 14.9 13.62 14.71C13.79 14.52 14.36 13.84 14.56 13.55C14.76 13.26 14.96 13.31 15.23 13.41C15.5 13.51 16.95 14.22 17.24 14.37C17.53 14.52 17.73 14.59 17.8 14.71C17.87 14.83 17.87 15.38 17.46 16.05Z"></path></svg>
+      <span>Chat on WhatsApp</span>
+    </a>
+
+    <!-- Quiet Luxury 4-Column Global Footer -->
+    <footer class="relative z-10 bg-rich-plum text-warm-white border-t border-soft-gold/30 pt-gutter-2xl pb-24">
+      <div class="container-1200 px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-12 md:col-span-4 flex flex-col gap-gutter-xs">
+            <a href="../momentia-v6-blossom-editorial/MomentiaV6BlossomEditorial.html" data-design-text-token="headline-md" class="inline-flex items-center gap-gutter-sm font-headline font-semibold text-headline-md text-warm-white hover:text-soft-gold"><span class="w-9 h-9 rounded-full border border-soft-gold bg-warm-white overflow-hidden shrink-0" aria-hidden="true"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBVeUC0MICykhQKlUmO4BotV5en1DpXqb1ataNc0I8SSVdBPn1I3FcIteN9w3XAPX_d7mBL-RPPA1H9DB8ZOZ9jBYbQrKTWGtbGpoH22pwNDZLYYRVgKy0RVE6vKG_qeFCHRE6HD6zgSgxDpO22TKHC1sCiECl7FGD_opGoLp-3xl2yXYK5pcc0mJelzZ9BC2H5PjFIvcxMd0JxuRRz5o82rJMi-HeV-PrkM5D83nGe0aw5ZBvm1SWAPA" alt aria-hidden="true" class="w-full h-full object-cover scale-125" data-stitch-original-src="3e79873bac1a983d===../../images/momentia_emblem.png"></span><span>THE MOMENTIA</span></a>
+            <p data-design-text-token="body-md" class="font-headline italic text-body-md text-soft-gold">We Create Moments That Remain.</p>
+            
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://youtube.com" aria-label="YouTube" class="w-9 h-9 rounded-full border border-soft-gold/70 hover:border-soft-gold hover:bg-soft-gold/15 flex items-center justify-center text-warm-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5L15 12L10 14.5V9.5Z" fill="currentColor" stroke="none"></path></svg>
+            </a>
+            <a href="https://instagram.com" aria-label="Instagram" class="w-9 h-9 rounded-full border border-soft-gold/70 hover:border-soft-gold hover:bg-soft-gold/15 flex items-center justify-center text-warm-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+            </a>
+            <a href="https://facebook.com" aria-label="Facebook" class="w-9 h-9 rounded-full border border-soft-gold/70 hover:border-soft-gold hover:bg-soft-gold/15 flex items-center justify-center text-warm-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1Z"></path></svg>
+            </a>
+            <a href="https://x.com" aria-label="X" class="w-9 h-9 rounded-full border border-soft-gold/70 hover:border-soft-gold hover:bg-soft-gold/15 flex items-center justify-center text-warm-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+            </a>
+            <a href="https://linkedin.com" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-soft-gold/70 hover:border-soft-gold hover:bg-soft-gold/15 flex items-center justify-center text-warm-white transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-4 h-4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 11v6M8 8v.01M12 17v-6M12 13a3 3 0 0 1 6 0v4"></path></svg>
+            </a>
+          </div>
+          </div>
+          <div class="col-span-6 md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-soft-gold uppercase tracking-widest mb-gutter-xs">Core Occasions</span>
+            <a href="../v6-page-birthdays/V6PageBirthdays.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Birthdays</a>
+            <a href="../v6-page-anniversaries/V6PageAnniversaries.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Anniversaries</a>
+            <a href="../v6-page-baby-showers/V6PageBabyShowers.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Baby Showers</a>
+            <a href="../v6-page-family-celebrations/V6PageFamilyCelebrations.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Family Celebrations</a>
+          </div>
+          <div class="col-span-6 md:col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-soft-gold uppercase tracking-widest mb-gutter-xs">More Occasions &amp; Studio</span>
+            <a href="../v6-page-weddings/V6PageWeddings.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Weddings</a>
+            <a href="../v6-page-corporate-dinners/V6PageCorporateDinners.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Corporate &amp; Dinners</a>
+            <a href="../v6-page-gallery/V6PageGallery.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Gallery</a>
+            <a href="../v6-page-why-choose-us/V6PageWhyChooseUs.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Why Choose Us</a>
+            <a href="../v6-page-about-us/V6PageAboutUs.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">About Us</a>
+            <a href="../v6-page-faq/V6PageFaq.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">FAQ</a>
+            <a href="../v6-page-contact/V6PageContact.html" data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90 hover:text-soft-gold hover:underline underline-offset-4">Contact</a>
+          </div>
+          <div class="col-span-12 md:col-span-3 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-soft-gold uppercase tracking-widest mb-gutter-xs">Studio &amp; Direct Contact</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-white/90">Sector 16B, Greater Noida West, Delhi NCR</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-warm-white/80">Daily, 9:30 AM – 8:30 PM IST</p>
+            <a href="tel:9343779264" data-design-text-token="title-lg" class="font-body text-title-lg text-warm-white hover:text-soft-gold tabular-nums pt-1">+91 93437 79264</a>
+            <a href="https://wa.me/919343779264" data-design-text-token="body-md" class="font-body text-body-md text-soft-gold hover:underline underline-offset-4">WhatsApp Concierge</a>
+          </div>
+        </div>
+        <div class="pt-gutter-lg border-t border-soft-gold/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-label-md text-warm-white/75">
+          <span>© 2026 THE MOMENTIA. All rights reserved.</span>
+          <span>Sector 16B, Greater Noida West, Delhi NCR</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  
+  <script>
+    (function () {
+      var btn = document.getElementById("events-menu-btn");
+      var menu = document.getElementById("events-dropdown");
+      var wrap = btn ? btn.closest(".relative") : null;
+      if (btn && menu) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var isHidden = menu.hidden;
+          menu.hidden = !isHidden;
+          btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+        });
+        if (wrap) {
+          wrap.addEventListener("mouseenter", function () {
+            menu.hidden = false;
+            btn.setAttribute("aria-expanded", "true");
+          });
+          wrap.addEventListener("mouseleave", function () {
+            menu.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          });
+        }
+        document.addEventListener("click", function (e) {
+          if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // Category Filter Tabs (Home & Gallery)
+      var tabs = document.querySelectorAll(".filter-tab");
+      var tiles = document.querySelectorAll(".gallery-tile");
+      if (tabs.length && tiles.length) {
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var filter = tab.getAttribute("data-filter");
+            tabs.forEach(function (t) {
+              t.classList.remove("bg-rich-plum", "text-warm-white");
+              t.classList.add("bg-soft-linen", "text-rich-plum");
+            });
+            tab.classList.add("bg-rich-plum", "text-warm-white");
+            tab.classList.remove("bg-soft-linen", "text-rich-plum");
+            tiles.forEach(function (tile) {
+              var cat = tile.getAttribute("data-category");
+              tile.hidden = (filter !== "all" && cat !== filter);
+            });
+          });
+        });
+      }
+
+      // Flexible date checkbox toggle
+      document.querySelectorAll(".flexible-date-toggle").forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var form = cb.closest("form");
+          if (!form) return;
+          var dateInput = form.querySelector("input[type=date]");
+          if (dateInput) {
+            if (cb.checked) dateInput.removeAttribute("required");
+            else dateInput.setAttribute("required", "required");
+          }
+        });
+      });
+
+      // Universal Enquiry Form Submission Confirmation
+      document.querySelectorAll("form").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var confBox = form.parentElement.querySelector("[id$=confirmation]");
+          var confText = confBox ? confBox.querySelector("[id$=confirmation-text]") : null;
+          if (confBox) {
+            confBox.hidden = false;
+            if (confText) {
+              confText.textContent = "Date noted — your dedicated coordinator from our Greater Noida West studio will share your custom mood board on WhatsApp within 24 hours.";
+            }
+          } else {
+            var p = document.createElement("p");
+            p.className = "mt-3 font-body text-body-md text-warm-rosewood font-semibold";
+            p.textContent = "Date noted — your dedicated coordinator from our Greater Noida West studio will share your custom mood board on WhatsApp within 24 hours.";
+            form.appendChild(p);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
