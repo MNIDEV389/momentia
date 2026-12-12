@@ -1,0 +1,34 @@
+# Apache / LiteSpeed (Hostinger). Pages are folders with index.html, so no rewrites are needed.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# Short and legacy URLs
+RewriteRule ^about/?$ /about-us/ [R=301,L]
+RewriteRule ^(birthdays|anniversaries|baby-showers|family-celebrations|weddings)/?$ /events/$1/ [R=301,L]
+RewriteRule ^(corporate-and-dinners|corporate-dinners)/?$ /events/corporate-dinners/ [R=301,L]
+# Add the trailing slash to folder pages (/events -> /events/)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png  "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css   "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/html  "access plus 10 minutes"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
