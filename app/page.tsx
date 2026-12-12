@@ -1,24 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, IndianRupee, MapPin, Sparkles, UserCheck, Gift, Camera, Flower2 } from 'lucide-react';
 import { pageMeta } from '@/lib/seo';
-import { GALLERY_ITEMS, HIGHLIGHT_CARDS, IMAGES, LOOKBOOK_COLUMNS, PROCESS_STEPS, SITE, waLink } from '@/lib/momentia-data';
+import { GALLERY_ITEMS, IMAGES, OCCASIONS_DATA, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
-import { FaqAccordion } from '@/components/FaqAccordion';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import {
-  Accent,
-  ButtonLink,
-  Eyebrow,
-  Photo,
-  PhotoTile,
-  PlanSection,
-  PullQuote,
-  Section,
-  SectionHead,
-  TextLink,
-  WhatsAppButton,
-} from '@/components/ui';
+import { FaqAccordion } from '@/components/FaqAccordion';
+import { OccasionExplorer, type ExplorerItem } from '@/components/OccasionExplorer';
+import { Accent, ButtonLink, Eyebrow, PlanSection, PullQuote, Section, SectionHead, TextLink } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
   title: 'The Momentia — Home & Private-Venue Celebrations in Greater Noida West',
@@ -27,356 +15,184 @@ export const metadata: Metadata = pageMeta({
   path: '',
 });
 
-const MORE_OCCASIONS = LOOKBOOK_COLUMNS.flat();
+const EXPLORER: ExplorerItem[] = ['birthdays', 'anniversaries', 'baby-showers', 'family-celebrations', 'weddings', 'corporate-dinners']
+  .map((k) => OCCASIONS_DATA[k])
+  .filter(Boolean)
+  .map((o) => ({
+    slug: o.slug,
+    label: o.breadcrumbLabel,
+    headline: `${o.headlineBefore}${o.headlineAccent}${o.headlineAfter}`,
+    subtitle: o.subtitle,
+    image: o.heroImage,
+    alt: o.heroAlt,
+    points: o.middleSection.type === 'spec-sheet' ? o.middleSection.items.slice(0, 4).map((x) => `${x.title} — ${x.detail}`) : o.cards.slice(0, 4).map((c) => `${c.title} — ${c.description}`),
+    moods: o.cards.slice(0, 3).map((c) => c.title),
+  }));
 
-const INCLUDED = [
-  { icon: Flower2, title: 'Decor & florals', detail: 'Fresh stems, linen and candles proportioned to your room.' },
-  { icon: Sparkles, title: 'Artisanal cake', detail: 'Eggless botanical tiers, baked to order.' },
-  { icon: Camera, title: 'Candid photos', detail: 'A discreet photographer catching the real moments.' },
-  { icon: Gift, title: 'Signature surprise', detail: 'A keepsake reveal made for your guest of honour.' },
+const CHAPTERS = [
+  {
+    n: '01',
+    when: 'Two weeks before',
+    title: 'You send one message.',
+    body: 'The occasion, a date, roughly how many people, and a photo of the room. That is all we need. Within 24 hours you get a mood board and a single-page quote — no calls, no packages.',
+    image: IMAGES.promise_venue,
+    alt: 'Long candlelit dinner table styled for a family celebration',
+  },
+  {
+    n: '02',
+    when: 'The afternoon of',
+    title: 'We quietly take over your home.',
+    body: 'Your coordinator arrives with florals, linen, candles, the cake and the surprise. By the time you have finished getting ready, the room is done — 80 minutes before the first doorbell.',
+    image: IMAGES.promise_coordinator,
+    alt: 'Coordinator lighting candles and adjusting florals before guests arrive',
+  },
+  {
+    n: '03',
+    when: 'The evening',
+    title: 'You are simply a guest.',
+    body: 'A photographer catches the real moments. Nobody needs you in the kitchen. Afterwards we pack down every stem and tape mark, and your living room is yours again.',
+    image: IMAGES.blossom_hero_family,
+    alt: 'Family sharing an unhurried candlelit toast at home',
+  },
 ];
 
-export default function HomePage() {
-  return (
-    <div>
-      {/* 1. Hero */}
-      <section className="relative min-h-[92vh] flex flex-col justify-end pt-28 overflow-hidden bg-rich-plum">
-        <SafeImage
-          src={IMAGES.decor_memory_wall}
-          alt="Intimate candlelit Indian home celebration with warm florals and family portraits"
-          fill
-          priority
-          sizes="100vw"
-          className="photo-champagne object-cover object-center hero-kenburns"
-        />
-        <div className="absolute inset-0 hero-bottom-scrim" aria-hidden="true" />
+const MARQUEE = ['Birthdays', 'Anniversaries', 'Godh Bharai', 'Haldi & Mehendi', 'Proposals', 'Housewarmings', 'Diwali evenings', 'Founder dinners', 'First birthdays', 'Golden jubilees'];
 
-        <div className="relative z-10 container-1200 px-gutter-lg pb-gutter-2xl">
-          <div className="max-w-2xl flex flex-col items-start gap-gutter-lg">
-            <Eyebrow light>Home &amp; private-venue celebrations · Greater Noida West</Eyebrow>
-            <h1 className="hero-heading-shadow font-headline font-light text-display-xl text-warm-white text-balance">
-              Your celebration, <Accent light>handled.</Accent>
+export default function HomePage() {
+  const photos = GALLERY_ITEMS.slice(0, 5);
+  return (
+    <div className="bg-warm-white">
+      {/* Hero: light, editorial, collage */}
+      <section className="relative pt-28 lg:pt-32 pb-section-md overflow-hidden">
+        <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-dusty-rose/20 blur-3xl" aria-hidden="true" />
+        <div className="relative container-1200 px-gutter-lg grid gap-gutter-2xl lg:grid-cols-[1.05fr_1fr] items-center">
+          <div className="flex flex-col items-start gap-gutter-lg">
+            <Eyebrow>Celebration studio · Greater Noida West</Eyebrow>
+            <h1 className="font-headline font-light text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.02] tracking-[-0.02em] text-rich-plum text-balance">
+              Be a <Accent>guest</Accent> at your own celebration.
             </h1>
-            <p className="hero-body-shadow font-body text-body-lg text-warm-white/90 max-w-xl text-pretty">
-              One coordinator designs and styles everything — florals, cake, candid photos — and has it ready 80 minutes
-              before your first guest. You just arrive.
+            <p className="font-body text-body-lg text-rich-plum/75 max-w-lg text-pretty">
+              We design, style and run birthdays, anniversaries and family gatherings in your home — and have the room ready 80 minutes before anyone arrives.
             </p>
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <ButtonLink href="#plan" variant="light" arrow>
-                Plan my celebration
-              </ButtonLink>
-              <a
-                href={waLink("Hi The Momentia — I'd like to plan a celebration.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-12 inline-flex items-center gap-2 px-5 rounded-full font-body text-label-lg text-warm-white hover:bg-warm-white/10"
-              >
-                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" />
-                Chat on WhatsApp
+              <ButtonLink href="#plan" arrow>Plan my celebration</ButtonLink>
+              <a href={waLink("Hi The Momentia — I'd like to plan a celebration.")} target="_blank" rel="noopener noreferrer" className="h-12 inline-flex items-center gap-2 px-5 rounded-full font-body text-label-lg text-rich-plum hover:bg-rich-plum/5">
+                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" /> Chat on WhatsApp
               </a>
             </div>
-            <nav aria-label="Plan by occasion" className="flex flex-wrap items-center gap-2 pt-gutter-sm">
-              <span className="font-body text-label-md text-warm-white/60 mr-1">Planning a</span>
+            <dl className="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-rich-plum/10 w-full max-w-lg">
               {[
-                ['Birthday', '/events/birthdays'],
-                ['Baby shower', '/events/baby-showers'],
-                ['Anniversary', '/events/anniversaries'],
-                ['Wedding ritual', '/events/weddings'],
-                ['Corporate dinner', '/events/corporate-dinners'],
-              ].map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="min-h-9 inline-flex items-center px-3.5 rounded-full border border-warm-white/35 bg-warm-white/5 backdrop-blur-sm font-body text-label-md text-warm-white hover:bg-warm-white/15 hover:border-warm-white/60"
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Plain facts */}
-      <section aria-label="What you can count on" className="bg-warm-white border-b border-soft-gold/30">
-        <div className="container-1200 px-gutter-lg py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-          {[
-            [UserCheck, 'One coordinator', 'From first call to last guest'],
-            [Clock, 'Ready 80 min early', 'Set up before anyone arrives'],
-            [IndianRupee, `From ${SITE.startingPrice}`, 'Single-sheet quote, no lock-in'],
-            [MapPin, 'Greater Noida West', 'Homes & venues across Delhi NCR'],
-          ].map(([Icon, title, sub]) => {
-            const I = Icon as typeof Clock;
-            return (
-              <div key={title as string} className="flex items-start gap-gutter-sm">
-                <span className="w-10 h-10 rounded-full bg-soft-linen flex items-center justify-center shrink-0" aria-hidden="true">
-                  <I className="w-[18px] h-[18px] text-warm-rosewood" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="font-headline font-semibold text-title-lg text-rich-plum leading-tight">{title as string}</span>
-                  <span className="font-body text-label-md text-rich-plum/65">{sub as string}</span>
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 2b. The story: the host who misses her own party */}
-      <Section tone="ivory" label="Why we exist">
-        <div className="grid gap-gutter-2xl lg:grid-cols-[1.1fr_0.9fr] items-center">
-          <div className="flex flex-col gap-gutter-lg max-w-xl">
-            <Eyebrow>Sound familiar?</Eyebrow>
-            <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
-              It&rsquo;s your mother&rsquo;s 60th. You spend it <Accent>on the phone.</Accent>
-            </h2>
-            <div className="flex flex-col gap-gutter-md font-body text-body-lg text-rich-plum/80">
-              <p>
-                The florist is running late. The baker wants the address again. The balloons are the wrong shade, and the
-                photographer hasn&rsquo;t replied. Guests ring the bell while you&rsquo;re still taping the backdrop.
-              </p>
-              <p>
-                By the time the cake is cut, you&rsquo;ve missed the part you planned it all for — the look on her face.
-              </p>
-              <p className="font-headline italic text-headline-md text-rich-plum">
-                We started The Momentia so that never happens to you.
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-gutter-md">
-            <div className="rounded-card bg-soft-linen p-gutter-lg flex flex-col gap-gutter-sm">
-              <span className="font-body text-label-md uppercase tracking-[0.18em] text-rich-plum/50">The usual way</span>
-              <ul className="flex flex-col gap-2 font-body text-body-md text-rich-plum/60">
-                <li>4–5 vendors to chase</li>
-                <li>Setup while guests arrive</li>
-                <li>Surprise quietly dropped</li>
-                <li>Add-on fees at the end</li>
-                <li>You clean up at midnight</li>
-              </ul>
-            </div>
-            <div className="rounded-card bg-rich-plum text-warm-white p-gutter-lg flex flex-col gap-gutter-sm">
-              <span className="font-body text-label-md uppercase tracking-[0.18em] text-soft-gold">With us</span>
-              <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85">
-                <li>One coordinator</li>
-                <li>Ready 80 min early</li>
-                <li>Surprise included</li>
-                <li>One-page quote, upfront</li>
-                <li>We pack down, you rest</li>
-              </ul>
-            </div>
-            <a href="#plan" className="col-span-2 font-body text-label-lg text-warm-rosewood underline underline-offset-[6px] decoration-soft-gold min-h-11 inline-flex items-center">
-              Give me the second column →
-            </a>
-          </div>
-        </div>
-      </Section>
-
-      {/* 3. Occasions */}
-      <Section tone="ivory" id="occasions">
-        <SectionHead
-          eyebrow="What we celebrate"
-          title={<>Pick your <Accent>occasion</Accent></>}
-          intro="Tap the one you are planning to see real setups, what is included and what it costs."
-          action={<TextLink href="/events">All occasions</TextLink>}
-        />
-        <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
-          {HIGHLIGHT_CARDS.map((c, i) => (
-            <PhotoTile key={c.id} href={c.href} image={c.image} alt={c.alt} title={c.title} sub={c.blurb} priority={i < 2} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-          ))}
-        </div>
-        <div className="mt-gutter-lg grid gap-gutter-lg grid-cols-2 lg:grid-cols-3">
-          {MORE_OCCASIONS.map((o) => (
-            <PhotoTile key={o.title} href={o.href} image={o.image} alt={o.alt} title={o.title} ratio="aspect-[4/3]" sizes="(max-width: 1024px) 50vw, 33vw" />
-          ))}
-        </div>
-      </Section>
-
-      {/* 4. What's included */}
-      <Section tone="linen" label="What every celebration includes">
-        <div className="grid gap-gutter-2xl lg:grid-cols-2 items-center">
-          <div className="relative">
-            <Photo src={IMAGES.blossom_editorial_hero} alt="Sunlit Indian family home styled with pastel florals and organic balloons" ratio="aspect-[5/6]" sizes="(max-width: 1024px) 100vw, 50vw" />
-            <Photo
-              src={IMAGES.blossom_detail_cake}
-              alt="Botanical buttercream cake detail"
-              ratio="aspect-square"
-              sizes="220px"
-              className="!absolute -bottom-8 -right-4 sm:-right-8 w-40 sm:w-56 border-[6px] border-soft-linen shadow-xl"
-            />
-          </div>
-          <div className="flex flex-col gap-gutter-xl">
-            <SectionHead
-              eyebrow="One booking, everything handled"
-              title={<>Styled for your <Accent>living room</Accent>, not a ballroom.</>}
-              intro="Every stem, candle and bake is proportioned to your furniture and natural light — and packed down cleanly after the last toast."
-            />
-            <ul className="grid gap-gutter-lg sm:grid-cols-2 -mt-gutter-lg">
-              {INCLUDED.map(({ icon: I, title, detail }) => (
-                <li key={title} className="flex flex-col gap-gutter-xs">
-                  <span className="w-11 h-11 rounded-full bg-warm-white flex items-center justify-center" aria-hidden="true">
-                    <I className="w-5 h-5 text-warm-rosewood" />
-                  </span>
-                  <h3 className="font-headline text-headline-md text-rich-plum">{title}</h3>
-                  <p className="font-body text-body-md text-rich-plum/70">{detail}</p>
-                </li>
-              ))}
-            </ul>
-            <div>
-              <TextLink href="/why-choose-us">Why families choose us</TextLink>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* 5. How it works */}
-      <Section tone="ivory" label="How it works">
-        <SectionHead
-          eyebrow="How it works"
-          title={<>Four steps. <Accent>Zero</Accent> vendor calls.</>}
-          intro="From your first WhatsApp message to the last guest leaving — this is the whole process."
-          action={<ButtonLink href="#plan" variant="outline" arrow>Start step one</ButtonLink>}
-        />
-        <ol className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((s) => (
-            <li key={s.step} className="flex flex-col gap-gutter-md">
-              <Photo src={s.image} alt={s.alt} ratio="aspect-[4/5]" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
-              <div className="flex flex-col gap-1">
-                <span className="font-body text-label-md uppercase tracking-[0.18em] text-warm-rosewood">Step {s.step}</span>
-                <h3 className="font-headline text-headline-md text-rich-plum">{s.title}</h3>
-                <p className="font-body text-body-md text-rich-plum/70">{s.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* 5b. Your day, hour by hour */}
-      <Section tone="plum" label="Your day with us">
-        <SectionHead
-          light
-          eyebrow="On the day"
-          title={<>What <Accent light>your</Accent> evening actually looks like</>}
-          intro="You get dressed. We do everything else. Here is a typical 7 PM celebration."
-        />
-        <ol className="grid gap-gutter-lg md:grid-cols-2 lg:grid-cols-4">
-          {[
-            ['4:30 PM', 'We arrive', 'Your coordinator and crew walk in with everything — florals, linen, candles, cake on ice.', 'You: getting ready'],
-            ['5:40 PM', 'The room is ready', 'Backdrop up, table set, candles placed, surprise hidden. Every corner checked.', 'You: a quiet cup of chai'],
-            ['7:00 PM', 'Guests arrive', 'The photographer is already shooting. The cake is chilled. Nobody needs you in the kitchen.', 'You: at the door, smiling'],
-            ['10:30 PM', 'We pack down', 'Every balloon, stem and tape mark leaves with us. Your living room is yours again.', 'You: on the sofa'],
-          ].map(([time, title, detail, you]) => (
-            <li key={time} className="rounded-card border border-warm-white/15 bg-warm-white/[0.04] p-gutter-lg flex flex-col gap-gutter-sm">
-              <span className="font-headline text-display-md text-soft-gold leading-none">{time}</span>
-              <h3 className="font-headline text-headline-md text-warm-white">{title}</h3>
-              <p className="font-body text-body-md text-warm-white/70 flex-1">{detail}</p>
-              <span className="font-body text-label-md text-dusty-rose">{you}</span>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* 6. Testimonial */}
-      <section className="relative bg-rich-plum overflow-hidden">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative min-h-[360px] lg:min-h-[560px]">
-            <SafeImage src={IMAGES.blossom_hero_family} alt="Family gathering for an unhurried candlelit toast at home" fill sizes="(max-width: 1024px) 100vw, 50vw" className="photo-champagne object-cover" />
-          </div>
-          <div className="px-gutter-lg py-section-md lg:px-section-md flex items-center">
-            <PullQuote
-              light
-              quote="For the first time, I was actually in the room laughing with my parents instead of chasing decorators."
-              by="Ananya & Siddharth"
-              detail="25th anniversary dinner · home terrace"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Lookbook strip */}
-      <Section tone="ivory" label="Recent setups">
-        <SectionHead
-          eyebrow="Lookbook"
-          title={<>Recent <Accent>setups</Accent></>}
-          action={<TextLink href="/gallery">See the full gallery</TextLink>}
-        />
-        <div className="no-scrollbar -mx-gutter-lg px-gutter-lg flex gap-gutter-lg overflow-x-auto snap-x snap-mandatory pb-2">
-          {GALLERY_ITEMS.slice(0, 8).map((g) => (
-            <Link key={g.id} href="/gallery" className="group snap-start shrink-0 w-[72%] sm:w-[42%] lg:w-[28%] flex flex-col gap-gutter-sm">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-card">
-                <SafeImage src={g.image} alt={g.alt} fill sizes="(max-width: 640px) 72vw, 28vw" className="photo-champagne object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-              </div>
-              <span className="font-body text-label-md uppercase tracking-[0.18em] text-warm-rosewood">{g.categoryLabel}</span>
-              <span className="font-headline text-headline-md text-rich-plum -mt-1">{g.title}</span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      {/* 7b. Pricing honesty + promise */}
-      <Section tone="linen" label="Pricing and our promise">
-        <div className="grid gap-gutter-lg lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-card bg-warm-white p-gutter-xl flex flex-col gap-gutter-lg">
-            <Eyebrow>Straight talk on price</Eyebrow>
-            <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
-              Intimate home celebrations start at <Accent>{SITE.startingPrice}.</Accent>
-            </h2>
-            <p className="font-body text-body-lg text-rich-plum/75 max-w-2xl">
-              No packages to squeeze into. Your quote is built around three things — and you see every line before you say yes.
-            </p>
-            <div className="grid gap-gutter-md sm:grid-cols-3">
-              {[
-                ['Guests', 'Ten family members or a hundred friends — the setup is scaled to match.'],
-                ['Space', 'A living-room corner, a terrace, or a private venue we arrange.'],
-                ['Extras', 'Cake tiers, photography hours, catering — add only what you want.'],
-              ].map(([t, d]) => (
-                <div key={t} className="border-t border-rich-plum/15 pt-gutter-md flex flex-col gap-1">
-                  <h3 className="font-headline text-headline-md text-rich-plum">{t}</h3>
-                  <p className="font-body text-body-md text-rich-plum/70">{d}</p>
+                ['1', 'coordinator, start to finish'],
+                ['80', 'minutes ready early'],
+                [SITE.startingPrice, 'intimate gatherings from'],
+              ].map(([v, l]) => (
+                <div key={l} className="flex flex-col gap-1">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="font-headline text-headline-lg text-rich-plum leading-none">{v}</dd>
+                  <dd className="font-body text-label-md text-rich-plum/60">{l}</dd>
                 </div>
               ))}
+            </dl>
+          </div>
+
+          <div className="relative h-[440px] sm:h-[540px]">
+            <div className="absolute right-0 top-0 w-[68%] h-[82%] rounded-[28px] overflow-hidden shadow-2xl shadow-rich-plum/20">
+              <SafeImage src={IMAGES.decor_memory_wall} alt="Candlelit family celebration at home with a photo memory wall" fill priority sizes="(max-width: 1024px) 70vw, 36vw" className="photo-champagne object-cover hero-kenburns" />
             </div>
-            <div className="flex flex-wrap gap-gutter-sm">
-              <ButtonLink href="#plan" arrow>Get my free quote</ButtonLink>
-              <WhatsAppButton message="Hi The Momentia — could you share a rough price for my celebration?" label="Ask a rough price" />
+            <div className="absolute left-0 bottom-0 w-[50%] h-[52%] rounded-[24px] overflow-hidden border-[6px] border-warm-white shadow-xl -rotate-3">
+              <SafeImage src={IMAGES.decor_balloon_arch} alt="Pastel balloon and floral arch in a living room" fill priority sizes="(max-width: 1024px) 50vw, 26vw" className="photo-champagne object-cover" />
+            </div>
+            <div className="absolute right-[4%] bottom-[6%] rounded-2xl bg-warm-white shadow-xl px-4 py-3 flex items-center gap-3 rotate-2">
+              <span className="w-10 h-10 rounded-full bg-sage-mist flex items-center justify-center font-headline text-title-lg text-rich-plum">✓</span>
+              <span className="flex flex-col">
+                <span className="font-body text-label-lg text-rich-plum">Room ready</span>
+                <span className="font-body text-label-md text-rich-plum/60">5:40 PM · guests at 7</span>
+              </span>
             </div>
           </div>
-          <div className="rounded-card bg-rich-plum text-warm-white p-gutter-xl flex flex-col gap-gutter-md">
-            <Eyebrow light>Our promise</Eyebrow>
-            <h2 className="font-headline font-light text-headline-lg">Ready 80 minutes early. Every time.</h2>
-            <p className="font-body text-body-md text-warm-white/75">
-              If your room isn&rsquo;t ready before your first guest, your coordinator answers for it personally. That&rsquo;s the whole point of having one.
-            </p>
-            <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85 mt-auto">
-              <li>✓ Mood board within 24 hours</li>
-              <li>✓ No advance until you approve the plan</li>
-              <li>✓ No package lock-in</li>
-            </ul>
+        </div>
+      </section>
+
+      {/* Marquee */}
+      <div className="border-y border-rich-plum/10 bg-soft-linen overflow-hidden py-4" aria-hidden="true">
+        <div className="marquee flex w-max gap-10 font-headline italic text-headline-md text-rich-plum/70 whitespace-nowrap">
+          {[...MARQUEE, ...MARQUEE].map((m, i) => (
+            <span key={i} className="flex items-center gap-10">{m}<span className="text-soft-gold not-italic">✦</span></span>
+          ))}
+        </div>
+      </div>
+
+      {/* Occasion explorer */}
+      <Section tone="ivory" id="occasions" label="Explore occasions">
+        <SectionHead eyebrow="What are you planning?" title={<>Pick an occasion. <Accent>See it styled.</Accent></>} action={<TextLink href="/events">All occasions</TextLink>} />
+        <OccasionExplorer items={EXPLORER} />
+      </Section>
+
+      {/* Story in three chapters */}
+      <section aria-label="How it feels" className="bg-soft-linen py-section-md lg:py-section-lg">
+        <div className="container-1200 px-gutter-lg">
+          <SectionHead align="center" eyebrow="How it feels" title={<>Three moments. <Accent>One</Accent> message to start.</>} />
+          <div className="flex flex-col gap-section-md">
+            {CHAPTERS.map((c, i) => (
+              <article key={c.n} className={`grid gap-gutter-xl lg:gap-section-md lg:grid-cols-2 items-center ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+                <div className="relative aspect-[5/4] rounded-card overflow-hidden">
+                  <SafeImage src={c.image} alt={c.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="photo-champagne object-cover" />
+                </div>
+                <div className="flex flex-col gap-gutter-md max-w-md">
+                  <span className="font-headline text-[5rem] leading-none text-soft-gold/70">{c.n}</span>
+                  <Eyebrow>{c.when}</Eyebrow>
+                  <h3 className="font-headline font-light text-display-md text-rich-plum">{c.title}</h3>
+                  <p className="font-body text-body-lg text-rich-plum/75">{c.body}</p>
+                </div>
+              </article>
+            ))}
           </div>
+          <div className="mt-section-md flex justify-center">
+            <ButtonLink href="#plan" arrow>Send my one message</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial */}
+      <Section tone="ivory" label="What hosts say">
+        <div className="flex flex-col items-center text-center [&_figure]:items-center [&_figcaption]:justify-center">
+          <PullQuote quote="For the first time, I was actually in the room laughing with my parents instead of chasing decorators." by="Ananya & Siddharth" detail="25th anniversary dinner · home terrace" />
         </div>
       </Section>
 
-      {/* 7c. Objections */}
-      <Section tone="ivory" label="Before you ask">
+      {/* Gallery mosaic */}
+      <section aria-label="Recent setups" className="pb-section-md lg:pb-section-lg">
+        <div className="container-1200 px-gutter-lg">
+          <div className="grid gap-gutter-md grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:h-[620px]">
+            {photos.map((g, i) => (
+              <Link key={g.id} href="/gallery" className={`group relative overflow-hidden rounded-card ${i === 0 ? 'col-span-2 row-span-2 aspect-square lg:aspect-auto' : 'aspect-square lg:aspect-auto'} ${i === 4 ? 'hidden lg:block' : ''}`}>
+                <SafeImage src={g.image} alt={g.alt} fill sizes={i === 0 ? '(max-width: 1024px) 100vw, 50vw' : '25vw'} className="photo-champagne object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-rich-plum/80 to-transparent font-body text-label-md text-warm-white opacity-0 group-hover:opacity-100 transition">{g.title}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-gutter-lg flex justify-center">
+            <TextLink href="/gallery">Browse the full gallery</TextLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <Section tone="linen" label="Questions">
         <div className="grid gap-gutter-2xl lg:grid-cols-[1fr_1.4fr]">
-          <SectionHead
-            eyebrow="Before you ask"
-            title={<>The questions <Accent>everyone</Accent> asks first</>}
-            intro={<>Weekends fill up 1–3 weeks ahead, especially around festivals. If you have a date, <a href="#plan" className="underline decoration-soft-gold underline-offset-4">hold it now</a> — it&rsquo;s free.</>}
-          />
+          <SectionHead eyebrow="Before you ask" title={<>Good <Accent>questions</Accent></>} intro={<>Weekends usually fill 1–3 weeks ahead. <a href="#plan" className="underline decoration-soft-gold underline-offset-4">Hold your date</a> — it&rsquo;s free.</>} />
           <FaqAccordion
             items={[
-              { question: 'Our flat is small. Will it still look good?', answer: 'Yes — that is exactly what we design for. We measure your space from photos and proportion everything to your furniture and light, so it feels full, not crowded.' },
-              { question: 'Will you damage our walls or furniture?', answer: 'No. We use damage-free fixings, protect surfaces, and leave the room as we found it after pack-down.' },
-              { question: 'Can I see the plan before paying?', answer: 'Yes. You get a mood board and a single-page quote within 24 hours. Nothing is booked until you approve it.' },
-              { question: 'Is the cake really eggless?', answer: 'Every flavour can be made eggless, baked to order for your date.' },
-              { question: 'What if I only want decor, not the full package?', answer: 'There is no fixed package. Tell us what you need and the quote covers only that.' },
+              { question: 'Our flat is small. Will it still look good?', answer: 'Yes — that is what we design for. Everything is proportioned to your furniture and light, so it feels full, not crowded.' },
+              { question: 'What does it cost?', answer: `Intimate home gatherings start at ${SITE.startingPrice}. Your quote depends on guests, space and extras, and you see every line before you say yes.` },
+              { question: 'Can I see the plan before booking?', answer: 'Yes. You get a mood board and a single-page quote within 24 hours of your message.' },
+              { question: 'Do you offer eggless cakes?', answer: 'Every flavour can be made eggless, baked to order for your date.' },
             ]}
           />
         </div>
       </Section>
 
-      {/* 8. Planner */}
-      <PlanSection idPrefix="home-plan" />
+      <PlanSection idPrefix="home-plan" title={<>Your date, <Accent light>our job.</Accent></>} />
     </div>
   );
 }

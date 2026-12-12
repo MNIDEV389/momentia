@@ -10,10 +10,10 @@ Landscape photos at least 1920px wide work best; they are resized and converted 
 | `momentia_emblem` | artwork | components/SiteFooter.tsx, components/SiteHeader.tsx |
 | `blossom_corner_branch` | real | components/FaqPageClient.tsx, components/GalleryClient.tsx |
 | `decor_memory_wall` | real | app/events/page.tsx, app/page.tsx, lib/momentia-data.ts |
-| `blossom_editorial_hero` | real | app/about-us/page.tsx, app/page.tsx |
+| `blossom_editorial_hero` | real | app/about-us/page.tsx |
 | `blossom_detail_florals` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `decor_dessert_table` | real | lib/momentia-data.ts |
-| `blossom_detail_cake` | real | app/about-us/page.tsx, app/page.tsx, lib/momentia-data.ts |
+| `blossom_detail_cake` | real | app/about-us/page.tsx, lib/momentia-data.ts |
 | `card_birthdays` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `card_anniversaries` | real | lib/momentia-data.ts |
 | `card_baby_showers` | real | lib/momentia-data.ts |
@@ -23,11 +23,11 @@ Landscape photos at least 1920px wide work best; they are resized and converted 
 | `decor_family_reunion` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `corp_dinner_hero` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `proposal_setup` | real | app/events/page.tsx, lib/momentia-data.ts |
-| `promise_venue` | real | app/why-choose-us/page.tsx, lib/momentia-data.ts |
-| `promise_coordinator` | real | app/about-us/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
+| `promise_venue` | real | app/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
+| `promise_coordinator` | real | app/about-us/page.tsx, app/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `promise_surprise` | real | app/about-us/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `blossom_hero_family` | real | app/about-us/page.tsx, app/page.tsx, lib/momentia-data.ts |
-| `decor_balloon_arch` | real | app/events/page.tsx, app/why-choose-us/page.tsx, components/GalleryClient.tsx, lib/momentia-data.ts |
+| `decor_balloon_arch` | real | app/events/page.tsx, app/page.tsx, app/why-choose-us/page.tsx, components/GalleryClient.tsx, lib/momentia-data.ts |
 | `decor_kids_fantasy` | real | lib/momentia-data.ts |
 | `decor_godh_bharai` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `decor_terrace_brunch` | real | app/events/page.tsx, lib/momentia-data.ts |
