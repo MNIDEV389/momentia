@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { MessageCircle, Phone } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { ContactFormClient } from '@/components/ContactFormClient';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Contact — THE MOMENTIA',
   description:
     'Share your celebration date or speak directly with a Momentia coordinator via WhatsApp or phone in Greater Noida West, Delhi NCR.',
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

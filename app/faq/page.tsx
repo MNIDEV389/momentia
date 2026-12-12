@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
+import { globalFaqJsonLd, pageMeta } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import { SITE, waLink } from '@/lib/momentia-data';
 import { FaqPageClient } from '@/components/FaqPageClient';
 import { QuoteForm } from '@/components/QuoteForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'FAQ — THE MOMENTIA',
   description:
     'Answers on home and private-venue styling, our 80-minute readiness guarantee, custom eggless cakes, pricing, and dedicated coordination.',
-};
+  path: '/faq',
+});
 
 export default function FaqPage() {
   return (
     <div className="pt-20">
+      <JsonLd data={globalFaqJsonLd} />
       <FaqPageClient />
 
       {/* 3. Uniform CTA + Quote Form */}

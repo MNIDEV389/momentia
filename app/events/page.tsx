@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, MessageCircle } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
@@ -6,11 +7,12 @@ import { SafeImage } from '@/components/SafeImage';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { QuoteForm } from '@/components/QuoteForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Events — THE MOMENTIA',
   description:
     'Birthdays, anniversaries, baby showers, family gatherings, intimate weddings, corporate events, and private dinners styled in quiet luxury.',
-};
+  path: '/events',
+});
 
 const HIGHLIGHT_OCCASIONS = [
   {

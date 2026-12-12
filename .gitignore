@@ -1,7 +1,12 @@
 node_modules/
 .next/
+out/
 coverage/
 .DS_Store
 *.log
 .env*
-!.env.example
+.claude/
+next-env.d.ts
+# Original photos stay on your machine; the resized WebP files in public/images are committed.
+photos-src/*
+!photos-src/.gitkeep

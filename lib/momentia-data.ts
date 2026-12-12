@@ -21,62 +21,34 @@ export function waLink(message?: string): string {
 }
 
 export const IMAGES = {
-  momentia_emblem:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBVeUC0MICykhQKlUmO4BotV5en1DpXqb1ataNc0I8SSVdBPn1I3FcIteN9w3XAPX_d7mBL-RPPA1H9DB8ZOZ9jBYbQrKTWGtbGpoH22pwNDZLYYRVgKy0RVE6vKG_qeFCHRE6HD6zgSgxDpO22TKHC1sCiECl7FGD_opGoLp-3xl2yXYK5pcc0mJelzZ9BC2H5PjFIvcxMd0JxuRRz5o82rJMi-HeV-PrkM5D83nGe0aw5ZBvm1SWAPA=s0',
-  blossom_corner_branch:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCXtyBBprrhptN85pw_7OwDK98Ho83UfxQ5D8gYi1B1ez0JSzccXzPPstG6lUop9yzMB_Ln9PWa5l8_C65KVjUXQPQv_uaaix70t-SQe-eYZEO3QGXoQ-s2pthgAEBxWVMgbsybDYTDs58GaK4eOxS2mPskhzDlJVxmYsbl7H-I71YaPOsN5gh6fGp2j-I9e9s-fwHodfEa3mIjb8CGXfzq6dLgLSwgZOootfvswzu02j3XGIZlqNauidY_exiukZM=s0',
-  decor_memory_wall:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB2hspRgj8yLxA8KI4TmjypEwMg3jpFWPRLV3I0xZKymt2GeSIQP7zB4jOWwr1QyS-L5O23L8A_EkBbrYWrMRTAQ-v-xJc8an0k0IFrc4si1fMf3qcsr16XyuBpUERpNCcfa6L7Ng9_2U4CKqa6Zg7-6a8ig-pIn-Ck0no1qHkrczuX31NxWlvZ2qKA30c6ccCLdQLeXhZyQCHsu3Nlq8UgaDYE8s4TRV_p2Nw2sRcBYpVk_9k_-jLFCayVMw=s0',
-  blossom_editorial_hero:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmzeP3dG6NGUXok020XTyGJMctbCx_wzP_bBBqMzFJS5Cj91uMvCowF3Yr-BFkppcNwmq4in1FeYGKVLNQM88uMF8uR9TSluc_1ARcvg5_uhCD5Z9T0DfQO1S1qwU1x4bC9c1KE00CAN79TDv3uX5Hrdr4El9iFmKKqLBVMChT_AKpV938gBsvwMC3dcV1m0ooXPAQOUt5xn95qWac4qqQYXJ5m_gfgZoqZ8kQxXca4A0P1SD-pLnVQMrzQtD2FrDe=s0',
-  blossom_detail_florals:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAFY0oeefi3BUajkBPa2CKHeWGZmsJjBJGTXIsfTRstT6bJnfWLZFl-W5ujiP6JF59HftzIO-UmGwDhP71fLv1SgPAxSlh4NFnQsrC-VvAqd_d3hEa28I5hQcGuVcXMrNdYChOYbbn3Geftro_C85qSMucvILBTk7e_hhvTZgmVHJkCkI0gMZBIkcn2O6zgMiYh-fw-0KlpCDzbZvuctDX9gUGznAW9qyRuclWTK05Wdp_2GXlBv-qtgnGXwM035fCe=s0',
-  decor_dessert_table:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBk7CcCK7_3f9FJaO489zGPXVON3EW96sv6CkMU51wg3SacAiKqN4pW85-LLx8ep4XqbkClCC9g_7Ws_7O_-jDovOITpXD_5Ye3B3-RIUGiPxB2EM3bYweJ2izrDWqSXwuw76WI-qCMQv4f8khibeW1V6HLQmzrf8XbnCJhT4dOgl9KBWGPCHLD-EczzLs5uGGOBqTNQxKkz3rSAR70VjB4oqyuWM2iWgjGFImcoYLgqTL1rXYCPKd6cJnqLZuE=s0',
-  blossom_detail_cake:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBILkJwqKpokMAR2aOAIF5uzR8mSEjyUful6zUxX-XWUsURcSLPWOd77KOlzZL0fJ0I0Bac4WewabIDZgL88mFB3Gq5C-JYdV923xQY8v9YYJUB7wHySWshd4dnl3x_3WR4c4w8uqy0z0X4a0yu0nWiZEKbPr58TD8Yv_oz_TONLrjlYmQuBmRB8gi4VjRA5vYlQWFPNSdEGIQusvH0rhDYI4HroFurVo71ZVHkteTrED-tG5HYNV04wGiBJHzE=s0',
-  card_birthdays:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBF3j2fDhQKL69KcmpR5ivFUd7vZwZiBtPk13MJ98iE_LV370GK5bW0o0rRVFFiJZKmVw7Z3Ni7z8idGiMepQa5FibHY6bMypwhd7rrFzZLQrZn3MOvkKmhrF9Skr1DyZo71hA68HpnOcEOcJxou9qC7xj4CXms9lR4YB0wCvxDn2mE8t3HKW9ZQE0tqUgW9zFRx32xB_C0mfL_tAmXrScq6su863mEdHcPCMHtQgMFJRMT7tDtyD6A-g=s0',
-  card_anniversaries:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDC87J5xpEEbkZPdO8-EZZp75ru9qkI9Yt7kOFjweXxlM1hx7eF_nmI60D8X85O6RM3SNu1s0S4O1jl_N6aURJP0lHWtCf_FIxlLf4ck2D35senv5vCXyjPRBx7q3T__5wdADKB7N3jo360gkncyhoPLUk4nfc9cMFtk7_rH02FwAkq7vLUxW2AuN759_OPPjb6LeDC2lKsxd_W_mTlaql8OWvJWIDxqC9p-An7gVJAl-BeaDMKAJMMEcRRhA=s0',
-  card_baby_showers:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB-X02nDeDvjXISsmbeFsndpd25kT9trkXuqYng3L72lBuLWYu3VkcnA3DZX3guyh2ijH2y-zis6uIj8FOvm2Q0J1cM7y80XAhpvUroK1U0k5x5_w8qVdYnCN07d1Njb7RjJSQgmTp04grUDBJ8CzqvePykHfq6dPkeWhpb2MiNflLHpcaBS7KyaPlLChN69qMKmTK7mKzNlSkm-Cqga8GQjbIkg90zo-9lf_jjTeJnDf9ME7rNjOHEauVp=s0',
-  card_milestones:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBiqWBvRgI4C3dEp03ieGgse2yUdOrVmTAkpKiOfaeVvJ09cSrE1eiKY09x_g8b12oJod-nNoc0bg7jI69UB-VPgWgerY18bEt9WRFo7fT12NmFwIlkoCluvPBjFJs1P_cJ_ojreng9V6Zw_hGSu5MY7dKTiCcpdujGH-hjFU_rqiYx8AiogsH-9PwMLmV96eGwp9pP6_zAO5qYOvut9PMx5Qg83DR9rm6W52PHelv0SRPv7346EaGpvjo=s0',
-  wedding_hero:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBcky4P1QsyZnujZpvp-b0sGEQsNRjUH9JWCAtF7IIz4ksImiWooCuN9LpQpBOgl4JKPeqnEO8QX_Z_mAwsXYjVMFFcAvkkg2fJavgNvWtby6twqM8l7628w51slhgOm6oPlHZekry_gsDTWOr9z9whbnRU8nUwWVY49hX76m34ybxOthSBw4Pd35d674KRyOkKkAEK09bQpF-2-kvP534b2Cx2kS_UvkUVC0eLAFiokcdGnsCf=s0',
-  corp_awards_launch:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD-JOxsDjq6HdaGvRpW87l9l8FL6LeDyTxAWNyZOE-nE0eG2nshSKZ1uisYPSwHhZo4AB9CTmsu-yGFVfy0wbm8SV42d6i_8QU9r4IbhAjiloQEVxc6ZnolBDZx0sfKkXzutKOrrH6G7-S2A08arFGQwV6QjcWl6peDSDy1A5nFHXprAiCZbMb0SxvXoQ-fIE7JXjd07jqvV7JlxR_tX7gnxiBt8NBgB3HVXaZDcVeKnnWUKzxR_hdP6NAU9w4=s0',
-  decor_family_reunion:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAukZw69P5nKYrugsae400wS-qygcfzQXLAD2_J_Tj5lRcZqUJCXdL2W1-GK3SUBxjMM_PFdq0pln9EODSqToO9c_nWuEyU8K5QMWOSX7YzQ-9F9-k1XsZI6n_P0FuM9oYmRIrSnh9CKC5_2wV-3cNtA-kONcNaJ9t2iGEqZhZAOeGnKJnMYVjM8EJJqH_WXjk4gt8L55mI0P3T5jP7MYGnJ5B9Aq6jr_xXm-FenwoPLDk76htyYLOnSNoLvWJE=s0',
-  corp_dinner_hero:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCbKqxzHRyoBgbrH10HyEbn2dP__FNcff2CYnfwKEoF1-MOglqFHiM44umIP5tfFfVSxYQ3F1xwm_IEiMmt9rW5KitdJiS3C7omTK6RNTluYpTNb4cGm5y-lVVI7nsqN9RAVVveT8AejN_rLxQgjLq_tXuWQj5Lv4SjFFc_ktgQ-18BdBF0wLwTHnwRN7wvl0XaXYETm7CuG5jU78_ai1v2i47QxvTL2c-swAfvqyAaGP_IC6by1xtr2fSq=s0',
-  proposal_setup:
-    'https://lh3.googleusercontent.com/aida/ALJJyrA5CE9qiLcfV8fHBViq-MVej7K6kk8dNquGInBzG2I8DSfwyE7-VsLirWELLO2jQpTfs0-AWIm7mMk98gbPm6p_YZePEjJ3neF4o4o4VGsnqsb49uhdE511eNRNSokFI7umpp5Rg09xGo8FzXJpWR4dz6K1zm3Ii599UCP0z8grOmkT4iPLZ2aPDJbyPSdzTeO3JBAbXshBkRCkQsO1TlaCA1_10aMeqO_-jnxKEsj_9Pz74E1cnPULBw=s0',
-  promise_venue:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBGjCBvhLYHkP7udiH0zB2ZgT7NubycAfU9ScQVCC6gvpYqg2wuqY8z_l_RdcytGkmEUtYOi-5P4VhtFhQcANOD5wq4kO4PpSWnVJutIT0S6H1K2vFGFCYptWuabKkTx19V0eG7qe0CrX3ZCgs2Iway0BCLhRjwKwF5KH4-zvHv132oNKvqac_zHfyFHjSTpOJLbV99wRGfkMCu6EvOwcy6wPaO-vHkpWZGw53V0e3hSrY6bHU3ETQ=s0',
-  promise_coordinator:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBYy3gbYRBrAsj3iiUjqYncc4ERg-hLVk5xkNeqByY7wj7QInf9jjD9qKaTglLJs4vaE8eZIpz_sjJ-tVkVWKm0FavvY71RyBnVN-vKk4oy6o8PvmTaWMzeojnvY4yY5dviods290qkdnjjcKbW6JlB1JRSddJYXRmwfF4sMkhsDdl56erj8dwP4z2851MIwR3inWmJ3LDAhr9gLSkDUKqW1HTaULHOe93Dtd91BipV5XG1RpKwBXW4E5c44tip=s0',
-  promise_surprise:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD6aP05uATp2HiXlQU7oiRNIf1msahaK2VezuMd78xPAh2LWp6jwJz0P6i84RUPNJNzwGpMhWpYEfFunjo_2AGkfsKFcWaLNFIdmIQNG-hKWVHizj3-XiukvcFDb0VCJj2_hZuH-C8updeW4phIEVXFIj83FLlqNb9IhRssaqgYhk66rlguKdCqki-kIPty4PKrsdhAcKdeoenPaGxGmFwPdbryI22Zs7FGqGxfMWYCtQWiO7rarh81IETg=s0',
-  blossom_hero_family:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCYDnOcu-64jmMbwtFg6sy8vavOWBJViHwhI3lCUF7p5L2oBLKMZ6afAiDDmz-n7uL_6gu02LVa2yA1WKROaW-CVjAoTf3PSCV458OWONf3mtcaQmeobr6kXvm3EUWwbt7Ux6aovamJ2_VrltpOtLiFPGAFrx-F5eli6aZPxHEsg5OlPHQYDJBqIjA-bI47Le2CdrcxLOCSGGz64ooFFQW_UKns2-f-oxT4uZEgFQE_WmCzZ_3ysP2Ogd574sLw=s0',
-  decor_balloon_arch:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBITDztMNzr3CrwQciBjZbFX_2yMUl9Y-UHN_eTNEu0s7M_8I9F25EF4HnlKSoEbFtWSyGOw6V2LGDcXNCFOu51QIMB0OgTpIZt__Ucjvg1VTkU9Oh9TgdnR8pw1vVAVC_9fntUU6Lsu7nxeEYPTVLjb0EqFq2kJvN_i9gmYGiluuGaCnZ_SoSsZcb9fNGT0c1eEjVWGIJ72QWxsGLrXw5I2U4Hh3lIV33YHgiHpHoQphXW2OhBLOA910kIGQ=s0',
-  decor_kids_fantasy:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBg-3tMEh1XaNufOP-T52AYhdEEeIQRQPMhP7yHstN3SSpD8bSMlfgnRaK5WbDQCCGpvo5OJMOsO5cBnl9yO-2_g6odxU_seKhQXKKLxhHHBEHoVMXfgzaYVvyrA-rJdP_M5kxSiQsR4XtRz7U0YIM5HE-rGs0UByCJflUD2ddgb7QIU7AudGCDQAa2OFTUZnbE4AmJ24dMGg9J80EGzF_kmmlwvUZ6YLbFl1x7vV0VJtf7JHctdltVtJBETDE=s0',
-  decor_godh_bharai:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBq-eA7wIUsK3rQUYeEviOTZz-jcLCjo6uzczplre86xizUYyB2ovyD4C6Tj78pJ3wN2V6LzxdmlMqaddYOoenMsYHlvJ27iaJNSYbHGdD9oAJdfRjms5p0ho5Bcu0Ad03ZDCvA_oTDKgAxzoItNtp5qlE7XXva1Zfy4pb0COWU6DfF2A3vp3u6E4ERAPYnGT7m2IGwlWKChwryO56-5umoZjcNjcrQtGCqaXHV9yVTNAvJ2_i2Z0KMeON9=s0',
-  decor_terrace_brunch:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAVH1KPwtYAvC7nfq4LK1-bT9hoUlZPqmDk_5Nkl2rhDJQwwoOEj72tR_2QE58Pv1V_8DV_yooMsnPQsIq6dnXiq_zGRUXfNwsBGtkgPnBhvJ2_ZuLy1z2OmB8UKv0NQIZCnGyXOLfAYrpEjso6Rh9a2e-g09OTzlqXoD_sR9M0mTLPAYpgHWVhVxDh6__zyPQdeIkuqspg1hd7Wm3F_p-oBwxlg24Pv83bivrzR_7zIl11QCVTnVBh5hE_nwl1=s0',
-  decor_baby_cradle:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAKXM--E2v5-brCK6YRnGpCFpQZZTJcdnr7lAzhp5alFcov7dMEs3Xlg03X2nat7d7-MltFcG6-jpCHZfatxEfQaFQJxFhAEdDYVF5mNP-8EULfgyXju9ePmTb8OOtkLArhXZ9B2HCDKpr5Ty4C03wgkL_Fu0x3WK9UoLN_TKSXW0JnOAO7M4IiEjY2W2-nqkPimfodJFmuoLK6ETNt6lbmxlH2L_K5xd5JZnMHH3I_TNoTOQGeT0h5DUYCPQ=s0',
-  blossom_detail_table:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBSe6tYvshGNt-dJZ88Nz0rn1L-DPIDQivHrigKEZQ97Diq3TpLxGsH0hTNfTl2ssd0ekh-lSsUnsvf1RHwU6Yzj8BMH0bjNuGzCQx9EmgMmkVXJfIp5Kj-NR3oVESO-McuKj92UrkauVzOmjas3_SfCrb8dz7rOObOppf7PqoUkqrpIoIlSzks_g80vtVqxU3DHoKrS0VTAW7TlY4XJSlSpMJe8TIVC2uFxvKKVefggfHvwElnGD5Vtw6sp-Hg1w=s0',
-  wedding_haldi_mehendi:
-    'https://lh3.googleusercontent.com/aida/ALJJyrChKtQ9JrYGG1XK_0DZaakXV-1_isbjgU3ShMjS0Tz4eUGuMXo3cmfHn48y4oh4gUr3nKpnJWPkTkWlr0hdS3Sny9-08U5BOOTogrCP3AwUnMmz0DTIhZNXHz7hHYCgynk3739gsf6htuOJEqDhXGBQV6EdsnJgYCfGg6Wjbs26mhkZCnPU6STjEjiKcdqiJIr-FnGVb-8jE67cFldGGrVZLpDTU0E_HOnOl2-nJcIPYdxprGRu0DpRVSTuxK5gNAQ=s0',
-  wedding_sangeet_reception:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_E06gU1L3_nmc-Bdk-iZ9lRBcOGwveYXCzi_x7vnIFmyydqD42o3CpiqNgUT_guJqXqoY2NUTz7gZyO6lSZS5riU1bDpYWD2unxIQzckilRuEfME9i2ISOVh083N6QDPq1kPu5VL9bCMiWxxb6s7vFBKr2a1ZXsj7KVceSZZe1I0ijXm2mvGhp77Qyv0OIULZUqj-YbmOR280dxzE5TGIdqUOfZQTfFPZpQK--8jUWzefVmsir7ZZ8xJm-aDfj92X2Pwc=s0',
+  momentia_emblem: '/images/momentia_emblem.webp',
+  blossom_corner_branch: '/images/blossom_corner_branch.webp',
+  decor_memory_wall: '/images/decor_memory_wall.webp',
+  blossom_editorial_hero: '/images/blossom_editorial_hero.webp',
+  blossom_detail_florals: '/images/blossom_detail_florals.webp',
+  decor_dessert_table: '/images/decor_dessert_table.webp',
+  blossom_detail_cake: '/images/blossom_detail_cake.webp',
+  card_birthdays: '/images/card_birthdays.webp',
+  card_anniversaries: '/images/card_anniversaries.webp',
+  card_baby_showers: '/images/card_baby_showers.webp',
+  card_milestones: '/images/card_milestones.webp',
+  wedding_hero: '/images/wedding_hero.webp',
+  corp_awards_launch: '/images/corp_awards_launch.webp',
+  decor_family_reunion: '/images/decor_family_reunion.webp',
+  corp_dinner_hero: '/images/corp_dinner_hero.webp',
+  proposal_setup: '/images/proposal_setup.webp',
+  promise_venue: '/images/promise_venue.webp',
+  promise_coordinator: '/images/promise_coordinator.webp',
+  promise_surprise: '/images/promise_surprise.webp',
+  blossom_hero_family: '/images/blossom_hero_family.webp',
+  decor_balloon_arch: '/images/decor_balloon_arch.webp',
+  decor_kids_fantasy: '/images/decor_kids_fantasy.webp',
+  decor_godh_bharai: '/images/decor_godh_bharai.webp',
+  decor_terrace_brunch: '/images/decor_terrace_brunch.webp',
+  decor_baby_cradle: '/images/decor_baby_cradle.webp',
+  blossom_detail_table: '/images/blossom_detail_table.webp',
+  wedding_haldi_mehendi: '/images/wedding_haldi_mehendi.webp',
+  wedding_sangeet_reception: '/images/wedding_sangeet_reception.webp',
 } as const;
 
 export const ENQUIRY_OCCASIONS = [

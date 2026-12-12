@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES, OccasionConfig, SITE, waLink } from '@/lib/momentia-data';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { SafeImage } from '@/components/SafeImage';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { QuoteForm } from '@/components/QuoteForm';

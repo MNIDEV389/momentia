@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { QuoteForm } from '@/components/QuoteForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Why Choose Us — THE MOMENTIA',
   description:
     'One dedicated coordinator, custom keepsake surprise, and everything styled 80 minutes before your first guest arrives.',
-};
+  path: '/why-choose-us',
+});
 
 const TIMELINE_STEPS = [
   {

@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { QuoteForm } from '@/components/QuoteForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'About Us — THE MOMENTIA',
   description:
     'Discover the craft and philosophy behind The Momentia celebration studio in Greater Noida West, Delhi NCR.',
-};
+  path: '/about-us',
+});
 
 const VALUES = [
   {

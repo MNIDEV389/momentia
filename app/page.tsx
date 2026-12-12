@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import { IMAGES, LOOKBOOK_COLUMNS, SITE, waLink } from '@/lib/momentia-data';
@@ -5,6 +7,13 @@ import { SafeImage } from '@/components/SafeImage';
 import { HomeHighlightsClient } from '@/components/HomeHighlightsClient';
 import { ProcessStepper } from '@/components/ProcessStepper';
 import { QuoteForm } from '@/components/QuoteForm';
+
+export const metadata: Metadata = pageMeta({
+  title: 'The Momentia — Home & Private-Venue Celebrations in Greater Noida West',
+  description:
+    'Bespoke birthdays, anniversaries, baby showers and intimate weddings styled at home or a private venue in Greater Noida West, Delhi NCR. Ready 80 minutes before your first guest.',
+  path: '',
+});
 
 export default function HomePage() {
   return (

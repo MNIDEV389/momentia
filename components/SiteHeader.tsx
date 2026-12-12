@@ -52,7 +52,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 nav-frosted">
-      <div className="container-1200 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <div className="container-1200 px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm sm:gap-gutter-lg">
         {/* Zone 1: Brand Emblem & Wordmark */}
         <Link
           href="/"
@@ -71,7 +71,7 @@ export function SiteHeader() {
               className="object-cover scale-125"
             />
           </span>
-          <span className="font-headline font-semibold text-headline-md text-rich-plum tracking-wide leading-none whitespace-nowrap">
+          <span className="font-headline font-semibold text-[1.25rem] sm:text-headline-md text-rich-plum tracking-wide leading-none whitespace-nowrap">
             {SITE.name}
           </span>
         </Link>
@@ -197,10 +197,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-gutter-sm shrink-0">
           <Link
             href="/contact"
-            className="min-h-11 inline-flex items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg hover:bg-[#422847] whitespace-nowrap shrink-0"
+            className="min-h-11 min-w-11 inline-flex items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-3 sm:px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg hover:bg-[#422847] whitespace-nowrap shrink-0"
           >
             <MessageCircle className="w-4 h-4 text-dusty-rose shrink-0" aria-hidden="true" />
-            <span>Contact</span>
+            <span className="sr-only sm:not-sr-only">Contact</span>
           </Link>
 
           <button
