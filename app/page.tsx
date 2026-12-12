@@ -32,25 +32,25 @@ const EXPLORER: ExplorerItem[] = ['birthdays', 'anniversaries', 'baby-showers', 
 const CHAPTERS = [
   {
     n: '01',
-    when: 'Two weeks before',
-    title: 'You send one message.',
-    body: 'The occasion, a date, roughly how many people, and a photo of the room. That is all we need. Within 24 hours you get a mood board and a single-page quote — no calls, no packages.',
+    when: 'Step 1 · A few days before',
+    title: 'Send us one WhatsApp.',
+    body: 'Tell us the occasion, date, number of guests and send a photo of your room. That’s it. In 24 hours you get decoration ideas and a clear price — no long calls, no fixed packages.',
     image: IMAGES.promise_venue,
     alt: 'Long candlelit dinner table styled for a family celebration',
   },
   {
     n: '02',
-    when: 'The afternoon of',
-    title: 'We quietly take over your home.',
-    body: 'Your coordinator arrives with florals, linen, candles, the cake and the surprise. By the time you have finished getting ready, the room is done — 80 minutes before the first doorbell.',
+    when: 'Step 2 · On the day',
+    title: 'We set up. You get ready.',
+    body: 'Our team comes with flowers, decor, candles, the cake and the surprise. While you get dressed, we finish the room — fully ready 80 minutes before the first guest rings the bell.',
     image: IMAGES.promise_coordinator,
     alt: 'Coordinator lighting candles and adjusting florals before guests arrive',
   },
   {
     n: '03',
-    when: 'The evening',
-    title: 'You are simply a guest.',
-    body: 'A photographer catches the real moments. Nobody needs you in the kitchen. Afterwards we pack down every stem and tape mark, and your living room is yours again.',
+    when: 'Step 3 · The party',
+    title: 'You enjoy like a guest.',
+    body: 'Our photographer clicks all the real moments. No running to the kitchen, no fixing balloons. After the party we pack everything and leave your home clean.',
     image: IMAGES.blossom_hero_family,
     alt: 'Family sharing an unhurried candlelit toast at home',
   },
@@ -67,12 +67,12 @@ export default function HomePage() {
         <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-dusty-rose/20 blur-3xl" aria-hidden="true" />
         <div className="relative container-1200 px-gutter-lg grid gap-gutter-2xl lg:grid-cols-[1.05fr_1fr] items-center">
           <div className="flex flex-col items-start gap-gutter-lg">
-            <Eyebrow>Celebration studio · Greater Noida West</Eyebrow>
+            <Eyebrow>Home celebrations · Greater Noida West</Eyebrow>
             <h1 className="font-headline font-light text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.02] tracking-[-0.02em] text-rich-plum text-balance">
-              Be a <Accent>guest</Accent> at your own celebration.
+              Your party. <Accent>Zero</Accent> tension.
             </h1>
             <p className="font-body text-body-lg text-rich-plum/75 max-w-lg text-pretty">
-              We design, style and run birthdays, anniversaries and family gatherings in your home — and have the room ready 80 minutes before anyone arrives.
+              Birthdays, anniversaries, baby showers, family functions — we decorate your home, bring the cake, click the photos and set everything up 80 minutes before guests come. You just enjoy.
             </p>
             <div className="flex flex-wrap items-center gap-gutter-sm">
               <ButtonLink href="#plan" arrow>Plan my celebration</ButtonLink>
@@ -82,9 +82,9 @@ export default function HomePage() {
             </div>
             <dl className="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-rich-plum/10 w-full max-w-lg">
               {[
-                ['1', 'coordinator, start to finish'],
-                ['80', 'minutes ready early'],
-                [SITE.startingPrice, 'intimate gatherings from'],
+                ['1', 'person handles everything'],
+                ['80', 'min early, ready'],
+                [SITE.startingPrice, 'starting price'],
               ].map(([v, l]) => (
                 <div key={l} className="flex flex-col gap-1">
                   <dt className="sr-only">{l}</dt>
@@ -106,7 +106,7 @@ export default function HomePage() {
               <span className="w-10 h-10 rounded-full bg-sage-mist flex items-center justify-center font-headline text-title-lg text-rich-plum">✓</span>
               <span className="flex flex-col">
                 <span className="font-body text-label-lg text-rich-plum">Room ready</span>
-                <span className="font-body text-label-md text-rich-plum/60">5:40 PM · guests at 7</span>
+                <span className="font-body text-label-md text-rich-plum/60">5:40 PM · guests at 7 PM</span>
               </span>
             </div>
           </div>
@@ -124,14 +124,14 @@ export default function HomePage() {
 
       {/* Occasion explorer */}
       <Section tone="ivory" id="occasions" label="Explore occasions">
-        <SectionHead eyebrow="What are you planning?" title={<>Pick an occasion. <Accent>See it styled.</Accent></>} action={<TextLink href="/events">All occasions</TextLink>} />
+        <SectionHead eyebrow="Tap to explore" title={<>What&rsquo;s the <Accent>occasion?</Accent></>} action={<TextLink href="/events">All occasions</TextLink>} />
         <OccasionExplorer items={EXPLORER} />
       </Section>
 
       {/* Story in three chapters */}
       <section aria-label="How it feels" className="bg-soft-linen py-section-md lg:py-section-lg">
         <div className="container-1200 px-gutter-lg">
-          <SectionHead align="center" eyebrow="How it feels" title={<>Three moments. <Accent>One</Accent> message to start.</>} />
+          <SectionHead align="center" eyebrow="How it works" title={<>Just one message. <Accent>Baaki</Accent> we handle.</>} />
           <div className="flex flex-col gap-section-md">
             {CHAPTERS.map((c, i) => (
               <article key={c.n} className={`grid gap-gutter-xl lg:gap-section-md lg:grid-cols-2 items-center ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
@@ -148,7 +148,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-section-md flex justify-center">
-            <ButtonLink href="#plan" arrow>Send my one message</ButtonLink>
+            <ButtonLink href="#plan" arrow>Send my WhatsApp</ButtonLink>
           </div>
         </div>
       </section>
@@ -156,17 +156,17 @@ export default function HomePage() {
       {/* Included in every celebration */}
       <Section tone="ivory" label="Included in every celebration">
         <SectionHead
-          eyebrow="One booking covers it all"
-          title={<>Everything in the room, <Accent>from one team.</Accent></>}
-          intro="No separate florist, baker, photographer or decorator to chase. These come with every celebration — you only choose the style."
-          action={<TextLink href="/why-choose-us">Why one team works better</TextLink>}
+          eyebrow="All in one booking"
+          title={<>Decor, cake, photos. <Accent>Sab ek jagah.</Accent></>}
+          intro="No need to call 4 different vendors. Everything comes from one team — you just pick the look you like."
+          action={<TextLink href="/why-choose-us">Why families choose us</TextLink>}
         />
         <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
           {[
-            [IMAGES.blossom_detail_florals, 'Fresh florals & decor', 'Stems, linen, candles and backdrops proportioned to your room.'],
-            [IMAGES.blossom_detail_cake, 'Artisanal cake', 'Eggless botanical tiers, baked to order for your date.'],
-            [IMAGES.decor_dessert_table, 'Candid photographs', 'A discreet photographer catching the real moments.'],
-            [IMAGES.promise_surprise, 'A signature surprise', 'A keepsake reveal made for your guest of honour.'],
+            [IMAGES.blossom_detail_florals, 'Fresh flowers & decor', 'Backdrop, flowers, candles — made to fit your room perfectly.'],
+            [IMAGES.blossom_detail_cake, 'Custom cake', '100% eggless option, freshly baked for your day.'],
+            [IMAGES.decor_dessert_table, 'Candid photos', 'Real smiles, real moments — not stiff poses.'],
+            [IMAGES.promise_surprise, 'A special surprise', 'A personal surprise that makes the birthday person emotional.'],
           ].map(([src, t, d], i) => (
             <div key={t} className="group flex flex-col gap-gutter-md">
               <div className="relative aspect-[4/5] rounded-card overflow-hidden">
@@ -184,18 +184,18 @@ export default function HomePage() {
       <section aria-label="Price and promise" className="pb-section-md lg:pb-section-lg">
         <div className="container-1200 px-gutter-lg grid gap-gutter-lg lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-[28px] bg-soft-linen p-gutter-xl lg:p-gutter-2xl flex flex-col gap-gutter-lg">
-            <Eyebrow>Honest pricing</Eyebrow>
+            <Eyebrow>Clear pricing</Eyebrow>
             <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
-              Intimate home celebrations from <Accent>{SITE.startingPrice}.</Accent>
+              Home celebrations starting at <Accent>{SITE.startingPrice}.</Accent>
             </h2>
             <p className="font-body text-body-lg text-rich-plum/75 max-w-xl">
-              No fixed packages. Your quote is built around three things, and you see every line before you say yes.
+              No fixed packages, no hidden charges. Price depends on just three things — and you see the full price before you say yes.
             </p>
             <div className="grid gap-gutter-md sm:grid-cols-3">
               {[
-                ['Guests', 'Ten family members or a hundred friends.'],
-                ['Space', 'Living room, terrace, or a private venue.'],
-                ['Extras', 'Cake tiers, photo hours, catering — only if you want.'],
+                ['Guests', '10 family members or 100 friends.'],
+                ['Space', 'Your living room, terrace or a venue.'],
+                ['Extras', 'Bigger cake, more photos, food — only if you want.'],
               ].map(([t, d]) => (
                 <div key={t} className="border-t border-rich-plum/15 pt-gutter-md flex flex-col gap-1">
                   <h3 className="font-headline text-headline-md text-rich-plum">{t}</h3>
@@ -204,9 +204,9 @@ export default function HomePage() {
               ))}
             </div>
             <div className="flex flex-wrap gap-gutter-sm">
-              <ButtonLink href="#plan" arrow>Get my free quote</ButtonLink>
+              <ButtonLink href="#plan" arrow>Get free price</ButtonLink>
               <a href={waLink('Hi The Momentia — could you share a rough price for my celebration?')} target="_blank" rel="noopener noreferrer" className="h-12 inline-flex items-center gap-2 px-5 rounded-full font-body text-label-lg text-rich-plum hover:bg-rich-plum/5">
-                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" /> Ask a rough price
+                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" /> Ask price on WhatsApp
               </a>
             </div>
           </div>
@@ -215,11 +215,11 @@ export default function HomePage() {
             <div className="relative flex flex-col gap-gutter-md h-full">
               <Eyebrow light>Our promise</Eyebrow>
               <p className="font-headline text-[4.5rem] leading-none text-soft-gold">80<span className="text-headline-lg"> min</span></p>
-              <h2 className="font-headline font-light text-headline-lg">Your room is ready before your first guest. Every time.</h2>
+              <h2 className="font-headline font-light text-headline-lg">Your room is ready before your first guest. Pakka.</h2>
               <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85 mt-auto">
-                <li>✓ Mood board within 24 hours</li>
-                <li>✓ One coordinator, start to finish</li>
-                <li>✓ Clean pack-down after</li>
+                <li>✓ Decoration ideas in 24 hours</li>
+                <li>✓ One person to call, start to end</li>
+                <li>✓ We clean up after the party</li>
               </ul>
             </div>
           </div>
@@ -253,19 +253,19 @@ export default function HomePage() {
       {/* Questions */}
       <Section tone="linen" label="Questions">
         <div className="grid gap-gutter-2xl lg:grid-cols-[1fr_1.4fr]">
-          <SectionHead eyebrow="Before you ask" title={<>Good <Accent>questions</Accent></>} intro={<>Weekends usually fill 1–3 weeks ahead. <a href="#plan" className="underline decoration-soft-gold underline-offset-4">Hold your date</a> — it&rsquo;s free.</>} />
+          <SectionHead eyebrow="Before you ask" title={<>Aapke <Accent>sawaal</Accent></>} intro={<>Weekend dates book fast — usually 1–3 weeks before. <a href="#plan" className="underline decoration-soft-gold underline-offset-4">Hold your date</a> — it’s free.</>} />
           <FaqAccordion
             items={[
-              { question: 'Our flat is small. Will it still look good?', answer: 'Yes — that is what we design for. Everything is proportioned to your furniture and light, so it feels full, not crowded.' },
-              { question: 'What does it cost?', answer: `Intimate home gatherings start at ${SITE.startingPrice}. Your quote depends on guests, space and extras, and you see every line before you say yes.` },
-              { question: 'Can I see the plan before booking?', answer: 'Yes. You get a mood board and a single-page quote within 24 hours of your message.' },
-              { question: 'Do you offer eggless cakes?', answer: 'Every flavour can be made eggless, baked to order for your date.' },
+              { question: 'My flat is small. Will it look good?', answer: 'Yes! We plan the decor for your exact space, so it looks full and beautiful — not crowded.' },
+              { question: 'How much will it cost?', answer: `Intimate home gatherings start at ${SITE.startingPrice}. Final price depends on guests, space and extras. You see everything before you pay.` },
+              { question: 'Can I see the plan before booking?', answer: 'Yes. Within 24 hours we send you decoration ideas and the full price on WhatsApp.' },
+              { question: 'Do you make eggless cakes?', answer: 'Yes, every flavour is available eggless, freshly baked for your date.' },
             ]}
           />
         </div>
       </Section>
 
-      <PlanSection idPrefix="home-plan" title={<>Your date, <Accent light>our job.</Accent></>} />
+      <PlanSection idPrefix="home-plan" title={<>You choose the date. <Accent light>We do the rest.</Accent></>} />
     </div>
   );
 }

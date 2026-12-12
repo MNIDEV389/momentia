@@ -284,14 +284,14 @@ export function PlanSection({
             )}
           </h2>
           <p className="font-body text-body-lg text-warm-white/75 max-w-md">
-            Three quick steps. Your coordinator replies on WhatsApp within 24 hours with a mood board and a single-sheet quote.
+            3 quick steps, 30 seconds. We reply on WhatsApp within 24 hours with decor ideas and a clear price.
           </p>
           <CheckList
             light
             items={[
-              'One coordinator from first call to pack-down',
-              'Everything ready 80 minutes before guests',
-              `Intimate home gatherings from ${SITE.startingPrice} · no package lock-in`,
+              'One person handles everything, start to end',
+              'Your room ready 80 minutes before guests',
+              `Starting at ${SITE.startingPrice} · no fixed packages`,
             ]}
           />
         </div>

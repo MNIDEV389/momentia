@@ -61,10 +61,10 @@ export function OccasionExplorer({ items }: { items: ExplorerItem[] }) {
           </ul>
           <div className="flex flex-wrap gap-gutter-sm pt-gutter-sm">
             <a href="#plan" className="h-12 inline-flex items-center gap-2 px-6 rounded-full bg-rich-plum text-warm-white font-body text-label-lg hover:bg-[#422847]">
-              Plan this <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Plan this for me <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
             <Link href={`/events/${it.slug}`} className="h-12 inline-flex items-center px-5 rounded-full border border-rich-plum/25 font-body text-label-lg text-rich-plum hover:bg-rich-plum/5">
-              See ideas &amp; details
+              See more ideas
             </Link>
           </div>
         </div>
