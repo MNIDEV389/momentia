@@ -24,8 +24,8 @@ Next.js 16 + Tailwind CSS 4, exported as a static site: 13 pages plus a 404 page
 
 ## Photos
 
-The design's original photos expired, so every photo is a labelled placeholder for now.
-`PHOTOS.md` lists each one and the pages it appears on.
+The photos are the Stitch design images, stored as WebP in `public/images/`.
+`PHOTOS.md` lists each one and the pages it appears on. To swap one for a real event photo:
 
 1. Save the photo as `photos-src/<name>.jpg` (for example `photos-src/wedding_hero.jpg`).
 2. Run `npm run images`. It resizes the photo to a 1920px WebP in `public/images/`.
@@ -49,7 +49,7 @@ Pages live at folder URLs with a trailing slash (`/events/birthdays/`).
 
 ## Before launch
 
-- [ ] Real photos (see `PHOTOS.md`)
+- [ ] Swap the AI-generated design photos for photos of your own events (see `PHOTOS.md`)
 - [ ] Real domain in `lib/seo.ts` (currently assumes `themomentia.com`)
 - [ ] Postal code and exact address in `lib/seo.ts`
 - [ ] Confirm testimonials and founder quotes are real and approved
