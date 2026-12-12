@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { Phone } from 'lucide-react';
+import { Clock, MapPin, Navigation } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { ContactFormClient } from '@/components/ContactFormClient';
@@ -101,7 +101,7 @@ export default function ContactPage() {
             href={waLink("Hi The Momentia — I'd like to share a celebration date and inspiration photos.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-12 luxury-card rounded-card p-gutter-xl flex items-center justify-between gap-gutter-md hover:border-soft-gold"
+            className="col-span-12 lg:col-span-5 luxury-card rounded-card p-gutter-xl flex items-center justify-between gap-gutter-md hover:border-soft-gold"
           >
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-rich-plum/80 uppercase tracking-widest">
@@ -122,6 +122,37 @@ export default function ContactPage() {
             </span>
           </a>
 
+          <div className="col-span-12 lg:col-span-7 luxury-card rounded-card overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+            <div className="p-gutter-xl flex flex-col gap-gutter-md">
+              <span className="font-body text-label-md text-rich-plum/80 uppercase tracking-widest">
+                Visit the Studio
+              </span>
+              <p className="flex items-start gap-gutter-sm font-body text-body-md text-rich-plum">
+                <MapPin className="w-5 h-5 text-soft-gold shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{SITE.address}</span>
+              </p>
+              <p className="flex items-start gap-gutter-sm font-body text-body-md text-rich-plum">
+                <Clock className="w-5 h-5 text-soft-gold shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{SITE.hours}<br /><span className="text-rich-plum/70">Studio visits by appointment.</span></span>
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Sector%2016B%2C%20Greater%20Noida%20West%2C%20Uttar%20Pradesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto self-start min-h-11 inline-flex items-center gap-gutter-xs font-body text-label-lg text-rich-plum underline underline-offset-4 decoration-soft-gold hover:opacity-75"
+              >
+                <Navigation className="w-4 h-4" aria-hidden="true" />
+                Get directions
+              </a>
+            </div>
+            <iframe
+              title="Map showing The Momentia studio in Sector 16B, Greater Noida West"
+              src="https://www.google.com/maps?q=Sector%2016B%2C%20Greater%20Noida%20West%2C%20Uttar%20Pradesh&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-64 sm:h-full min-h-64 border-0 border-t sm:border-t-0 sm:border-l border-soft-gold/40"
+            />
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { Expand, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryItem, IMAGES, waLink } from '@/lib/momentia-data';
@@ -19,17 +19,42 @@ export function GalleryClient() {
   const [activeFilter, setActiveFilter] = useState<(typeof GALLERY_FILTERS)[number]['id']>('all');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isOpen = selectedItem !== null;
+
   useEffect(() => {
-    function handleEsc(e: KeyboardEvent) {
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const root = document.documentElement;
+    root.classList.add('overlay-open');
+    // Move focus into the viewer (its close button).
+    dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
+
+    function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setSelectedItem(null);
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = [...dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
-    if (selectedItem) {
-      document.addEventListener('keydown', handleEsc);
-    }
-    return () => document.removeEventListener('keydown', handleEsc);
-  }, [selectedItem]);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      root.classList.remove('overlay-open');
+      opener?.focus();
+    };
+  }, [isOpen]);
 
   const visibleItems =
     activeFilter === 'all'
@@ -185,6 +210,7 @@ export function GalleryClient() {
       {/* Lightbox Modal */}
       {selectedItem && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={selectedItem.title}

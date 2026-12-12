@@ -235,3 +235,11 @@ textarea:focus {
     transform: none !important;
   }
 }
+
+/* A full-screen overlay (phone menu, gallery viewer) is open. */
+html.overlay-open {
+  overflow: hidden;
+}
+html.overlay-open .wa-float {
+  display: none;
+}

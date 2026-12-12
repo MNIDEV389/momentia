@@ -48,6 +48,11 @@ export function SiteHeader() {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('overlay-open', mobileOpen);
+    return () => document.documentElement.classList.remove('overlay-open');
+  }, [mobileOpen]);
+
   const isEventsActive = pathname.startsWith('/events');
 
   return (
@@ -77,7 +82,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Zone 2: Primary Desktop Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-gutter-xl">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-gutter-lg xl:gap-gutter-xl">
           <Link
             href="/"
             className={`min-h-11 inline-flex items-center font-body text-label-lg whitespace-nowrap shrink-0 hover:text-warm-rosewood ${
@@ -94,6 +99,9 @@ export function SiteHeader() {
             className="relative"
             onMouseEnter={() => setDropdownPath(pathname)}
             onMouseLeave={() => setDropdownPath(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setDropdownPath(null);
+            }}
           >
             <div className="inline-flex items-center gap-1">
               <Link
@@ -171,6 +179,17 @@ export function SiteHeader() {
           </div>
 
           <Link
+            href="/gallery"
+            className={`min-h-11 inline-flex items-center font-body text-label-lg whitespace-nowrap shrink-0 hover:text-warm-rosewood ${
+              pathname === '/gallery'
+                ? 'text-rich-plum underline underline-offset-4'
+                : 'text-rich-plum'
+            }`}
+          >
+            Gallery
+          </Link>
+
+          <Link
             href="/why-choose-us"
             className={`min-h-11 inline-flex items-center font-body text-label-lg whitespace-nowrap shrink-0 hover:text-warm-rosewood ${
               pathname === '/why-choose-us'
@@ -191,16 +210,27 @@ export function SiteHeader() {
           >
             About Us
           </Link>
+
+          <Link
+            href="/faq"
+            className={`min-h-11 inline-flex items-center font-body text-label-lg whitespace-nowrap shrink-0 hover:text-warm-rosewood ${
+              pathname === '/faq'
+                ? 'text-rich-plum underline underline-offset-4'
+                : 'text-rich-plum'
+            }`}
+          >
+            FAQ
+          </Link>
         </nav>
 
         {/* Zone 3: Contact Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-gutter-sm shrink-0">
           <Link
             href="/contact"
-            className="min-h-11 min-w-11 inline-flex items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-3 sm:px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg hover:bg-[#422847] whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex min-h-11 items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg hover:bg-[#422847] whitespace-nowrap shrink-0"
           >
             <Phone className="w-4 h-4 text-dusty-rose shrink-0" aria-hidden="true" />
-            <span className="sr-only sm:not-sr-only">Contact</span>
+            <span>Contact</span>
           </Link>
 
           <button
@@ -208,7 +238,7 @@ export function SiteHeader() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobilePath((prev) => (prev === pathname ? null : pathname))}
-            className="md:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-full border border-soft-gold/60 bg-warm-white text-rich-plum hover:bg-soft-linen"
+            className="lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-full border border-soft-gold/60 bg-warm-white text-rich-plum hover:bg-soft-linen"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -223,7 +253,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden border-t border-soft-gold/35 bg-warm-white/95 backdrop-blur-lg px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs max-h-[80vh] overflow-y-auto"
+          className="lg:hidden border-t border-soft-gold/35 bg-warm-white/95 backdrop-blur-lg px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs max-h-[80vh] overflow-y-auto"
         >
           <Link
             href="/"
