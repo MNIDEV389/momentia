@@ -131,7 +131,7 @@ export default function HomePage() {
       {/* Story in three chapters */}
       <section aria-label="How it feels" className="bg-soft-linen py-section-md lg:py-section-lg">
         <div className="container-1200 px-gutter-lg">
-          <SectionHead align="center" eyebrow="How it works" title={<>Just one message. <Accent>Baaki</Accent> we handle.</>} />
+          <SectionHead align="center" eyebrow="How it works" title={<>Just one message. <Accent>We handle</Accent> the rest.</>} />
           <div className="flex flex-col gap-section-md">
             {CHAPTERS.map((c, i) => (
               <article key={c.n} className={`grid gap-gutter-xl lg:gap-section-md lg:grid-cols-2 items-center ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
@@ -157,7 +157,7 @@ export default function HomePage() {
       <Section tone="ivory" label="Included in every celebration">
         <SectionHead
           eyebrow="All in one booking"
-          title={<>Decor, cake, photos. <Accent>Sab ek jagah.</Accent></>}
+          title={<>Decor, cake, photos. <Accent>All in one place.</Accent></>}
           intro="No need to call 4 different vendors. Everything comes from one team — you just pick the look you like."
           action={<TextLink href="/why-choose-us">Why families choose us</TextLink>}
         />
@@ -215,7 +215,7 @@ export default function HomePage() {
             <div className="relative flex flex-col gap-gutter-md h-full">
               <Eyebrow light>Our promise</Eyebrow>
               <p className="font-headline text-[4.5rem] leading-none text-soft-gold">80<span className="text-headline-lg"> min</span></p>
-              <h2 className="font-headline font-light text-headline-lg">Your room is ready before your first guest. Pakka.</h2>
+              <h2 className="font-headline font-light text-headline-lg">Your room is ready before your first guest. Guaranteed.</h2>
               <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85 mt-auto">
                 <li>✓ Decoration ideas in 24 hours</li>
                 <li>✓ One person to call, start to end</li>
@@ -253,7 +253,7 @@ export default function HomePage() {
       {/* Questions */}
       <Section tone="linen" label="Questions">
         <div className="grid gap-gutter-2xl lg:grid-cols-[1fr_1.4fr]">
-          <SectionHead eyebrow="Before you ask" title={<>Aapke <Accent>sawaal</Accent></>} intro={<>Weekend dates book fast — usually 1–3 weeks before. <a href="#plan" className="underline decoration-soft-gold underline-offset-4">Hold your date</a> — it’s free.</>} />
+          <SectionHead eyebrow="Before you ask" title={<>Your <Accent>questions</Accent></>} intro={<>Weekend dates book fast — usually 1–3 weeks before. <a href="#plan" className="underline decoration-soft-gold underline-offset-4">Hold your date</a> — it’s free.</>} />
           <FaqAccordion
             items={[
               { question: 'My flat is small. Will it look good?', answer: 'Yes! We plan the decor for your exact space, so it looks full and beautiful — not crowded.' },
