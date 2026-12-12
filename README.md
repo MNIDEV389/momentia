@@ -41,8 +41,14 @@ with the enquiry pre-filled. There is no server and nothing is stored.
 `npm run build` produces a plain static site in `out/`. Upload the **contents** of `out/`
 to any static host:
 
-- **Hostinger:** upload into `public_html/`. `out/.htaccess` handles the 404 page, caching and
-  old short URLs (`/birthdays` → `/events/birthdays/`).
+- **Hostinger (recommended):** every push to `main` runs a GitHub Action
+  (`.github/workflows/hostinger.yml`) that builds the site and puts the finished files on the
+  `hostinger` branch. In hPanel → **Websites → Advanced → Git**, add the repository
+  `https://github.com/MNIDEV389/momentia.git`, branch **`hostinger`**, install path left empty
+  (`public_html`), then turn on **Auto Deployment** and add the webhook URL it shows to
+  GitHub (repo → Settings → Webhooks). `public_html` must be empty before the first deploy.
+  `.htaccess` handles the 404 page, caching and old short URLs (`/birthdays` → `/events/birthdays/`).
+- **Hostinger by hand:** upload the **contents** of `out/` into `public_html/`.
 - **Netlify / Cloudflare Pages / Vercel:** build command `npm run build`, output folder `out`.
 
 Pages live at folder URLs with a trailing slash (`/events/birthdays/`).
