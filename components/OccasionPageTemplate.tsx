@@ -417,7 +417,6 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
             <QuoteForm
               idPrefix={`occasion-${config.slug}`}
               defaultOccasion={config.formDefaultOccasion}
-              ctaLabel={config.formCta}
               layout="stacked"
             />
           </div>

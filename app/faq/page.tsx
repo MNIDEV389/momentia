@@ -31,28 +31,10 @@ export default function FaqPage() {
                   One coordinator. No package lock-in.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-gutter-sm">
-                <a
-                  href={SITE.phoneDial}
-                  className="h-12 inline-flex items-center justify-center bg-dusty-rose/35 border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg tabular-nums hover:bg-dusty-rose/55"
-                >
-                  Call {SITE.phoneLocal}
-                </a>
-                <a
-                  href={waLink("Hi The Momentia — I have a question about planning a celebration.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sage h-12 inline-flex items-center justify-center bg-sage-mist border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg"
-                >
-                  WhatsApp Us
-                </a>
-              </div>
             </div>
             <QuoteForm
               idPrefix="faq-quote"
               layout="4col"
-              ctaLabel="Plan My Celebration"
-              showDirectButtons={false}
             />
           </div>
         </div>

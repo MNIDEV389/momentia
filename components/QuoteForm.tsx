@@ -7,9 +7,7 @@ import { ENQUIRY_OCCASIONS, SITE, waLink } from '@/lib/momentia-data';
 interface QuoteFormProps {
   idPrefix?: string;
   defaultOccasion?: (typeof ENQUIRY_OCCASIONS)[number] | '';
-  ctaLabel?: string;
   layout?: '3col' | '4col' | 'stacked';
-  showDirectButtons?: boolean;
   showFlexibleToggle?: boolean;
 }
 
@@ -30,9 +28,7 @@ function normalizeIndianMobile(raw: string): string | null {
 export function QuoteForm({
   idPrefix = 'quote',
   defaultOccasion = '',
-  ctaLabel = 'Plan My Celebration',
   layout = '3col',
-  showDirectButtons = true,
   showFlexibleToggle = true,
 }: QuoteFormProps) {
   const [occasion, setOccasion] = useState<string>(defaultOccasion);
@@ -77,6 +73,7 @@ export function QuoteForm({
 
     const waText = `Hi The Momentia — I would like to plan a ${occasion} celebration (${dateSummary}). My contact number is +91 ${validPhone}.`;
     setSubmittedMessage(waText);
+    window.open(waLink(waText), '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -173,14 +170,7 @@ export function QuoteForm({
           />
         </div>
 
-        {layout === '4col' && (
-          <button
-            type="submit"
-            className="h-12 w-full inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg cursor-pointer"
-          >
-            {ctaLabel}
-          </button>
-        )}
+        {layout === '4col' && <WhatsAppSubmit className="w-full" />}
       </div>
 
       {error && (
@@ -209,65 +199,29 @@ export function QuoteForm({
             className="h-11 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-rich-plum text-warm-white px-gutter-lg font-body text-label-md uppercase tracking-widest shrink-0 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
-            <span>Send via WhatsApp</span>
+            <span>Open WhatsApp again</span>
           </a>
         </div>
       )}
 
       {layout !== '4col' && (
-        <div
-          className={`flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md pt-gutter-xs ${
-            layout === '3col' ? 'justify-center' : 'justify-start'
-          }`}
-        >
-          <button
-            type="submit"
-            className={`h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg cursor-pointer ${
-              layout === 'stacked' && !showDirectButtons ? 'w-full' : ''
-            }`}
-          >
-            {ctaLabel}
-          </button>
-
-          {showDirectButtons && (
-            <>
-              <a
-                href={SITE.phoneDial}
-                className="h-12 inline-flex items-center justify-center bg-dusty-rose/35 border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg tabular-nums hover:bg-dusty-rose/55"
-              >
-                Call {SITE.phoneLocal}
-              </a>
-              <a
-                href={waLink("Hi The Momentia — I'd like to enquire about an upcoming celebration.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sage h-12 inline-flex items-center justify-center bg-sage-mist border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg"
-              >
-                WhatsApp Us
-              </a>
-            </>
-          )}
-        </div>
-      )}
-
-      {layout === '4col' && showDirectButtons && (
-        <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-xs">
-          <a
-            href={SITE.phoneDial}
-            className="h-12 inline-flex items-center justify-center bg-dusty-rose/35 border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg tabular-nums hover:bg-dusty-rose/55"
-          >
-            Call {SITE.phoneLocal}
-          </a>
-          <a
-            href={waLink("Hi The Momentia — I'd like a custom quote for a celebration.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-sage h-12 inline-flex items-center justify-center bg-sage-mist border border-soft-gold/50 text-rich-plum px-gutter-xl rounded-full font-body text-label-lg"
-          >
-            WhatsApp Us
-          </a>
+        <div className={`pt-gutter-xs flex ${layout === '3col' ? 'justify-center' : ''}`}>
+          <WhatsAppSubmit className={layout === 'stacked' ? 'w-full' : 'w-full sm:w-auto'} />
         </div>
       )}
     </form>
+  );
+}
+
+/** The form's only call to action: sends the enquiry as a WhatsApp message. */
+export function WhatsAppSubmit({ className = '' }: { className?: string }) {
+  return (
+    <button
+      type="submit"
+      className={`h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847] cursor-pointer ${className}`}
+    >
+      <MessageCircle className="w-5 h-5 text-dusty-rose" aria-hidden="true" />
+      <span>Enquire on WhatsApp</span>
+    </button>
   );
 }

@@ -361,7 +361,7 @@ export default function EventsPage() {
               Intimate home gatherings begin at {SITE.startingPrice}. One coordinator. No package
               lock-in.
             </p>
-            <QuoteForm idPrefix="events-quote" layout="stacked" ctaLabel="Plan My Celebration" />
+            <QuoteForm idPrefix="events-quote" layout="stacked" />
           </div>
         </div>
       </section>

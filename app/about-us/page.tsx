@@ -245,7 +245,7 @@ export default function AboutUsPage() {
             <p className="font-body text-body-md text-rich-plum/80">
               One coordinator. No package lock-in.
             </p>
-            <QuoteForm idPrefix="about-quote" layout="stacked" ctaLabel="Speak With a Planner" />
+            <QuoteForm idPrefix="about-quote" layout="stacked" />
           </div>
         </div>
       </section>

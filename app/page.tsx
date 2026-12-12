@@ -329,7 +329,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <QuoteForm idPrefix="home-booking" layout="3col" ctaLabel="Plan My Celebration" />
+            <QuoteForm idPrefix="home-booking" layout="3col" />
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
 import { ENQUIRY_OCCASIONS, SITE, waLink } from '@/lib/momentia-data';
+import { WhatsAppSubmit } from '@/components/QuoteForm';
 
 function normalizeIndianMobile(raw: string): string | null {
   const digits = raw.replace(/\D/g, '');
@@ -57,6 +58,7 @@ export function ContactFormClient() {
     const notesPart = message.trim() ? ` Notes: ${message.trim()}` : '';
     const waText = `Hi The Momentia — I'm ${trimmedName} (+91 ${validPhone}). Looking to plan ${occasion} (${dateSummary}).${notesPart}`;
     setSubmittedWaText(waText);
+    window.open(waLink(waText), '_blank', 'noopener,noreferrer');
   }
 
   return (
@@ -176,18 +178,13 @@ export function ContactFormClient() {
             className="min-h-11 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-rich-plum text-warm-white px-gutter-lg py-gutter-xs font-body text-label-md uppercase tracking-widest hover:bg-[#422847] shrink-0 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
-            <span>Send via WhatsApp</span>
+            <span>Open WhatsApp again</span>
           </a>
         </div>
       )}
 
       <div className="col-span-12 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-        <button
-          type="submit"
-          className="h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847] cursor-pointer"
-        >
-          Plan My Celebration
-        </button>
+        <WhatsAppSubmit />
         <span className="font-body text-body-md text-rich-plum/80">
           One coordinator. No package lock-in.
         </span>

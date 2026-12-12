@@ -100,7 +100,7 @@ export default function ContactPage() {
             href={waLink("Hi The Momentia — I'd like to share a celebration date and inspiration photos.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-12 md:col-span-6 luxury-card rounded-card p-gutter-xl flex items-center justify-between gap-gutter-md hover:border-soft-gold"
+            className="col-span-12 luxury-card rounded-card p-gutter-xl flex items-center justify-between gap-gutter-md hover:border-soft-gold"
           >
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-rich-plum/80 uppercase tracking-widest">
@@ -110,7 +110,7 @@ export default function ContactPage() {
                 WhatsApp Us
               </h2>
               <p className="font-body text-body-md text-rich-plum/85">
-                Share your date or inspiration photos directly.
+                Message or call us on WhatsApp. Share your date or inspiration photos directly.
               </p>
             </div>
             <span
@@ -121,28 +121,6 @@ export default function ContactPage() {
             </span>
           </a>
 
-          <a
-            href={SITE.phoneDial}
-            className="col-span-12 md:col-span-6 luxury-card rounded-card p-gutter-xl flex items-center justify-between gap-gutter-md hover:border-soft-gold"
-          >
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-body text-label-md text-rich-plum/80 uppercase tracking-widest">
-                Speak With A Planner
-              </span>
-              <h2 className="font-headline font-semibold text-display-md text-rich-plum tabular-nums">
-                Call {SITE.phoneLocal}
-              </h2>
-              <p className="font-body text-body-md text-rich-plum/85">
-                Talk through your space, guests, and date.
-              </p>
-            </div>
-            <span
-              className="w-14 h-14 rounded-full bg-dusty-rose/40 text-rich-plum flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <Phone className="w-6 h-6" />
-            </span>
-          </a>
         </div>
       </section>
 

@@ -337,7 +337,7 @@ export default function WhyChooseUsPage() {
             <p className="font-body text-body-md text-rich-plum/80">
               One coordinator. No package lock-in.
             </p>
-            <QuoteForm idPrefix="why-quote" layout="stacked" ctaLabel="Speak With a Planner" />
+            <QuoteForm idPrefix="why-quote" layout="stacked" />
           </div>
         </div>
       </section>
