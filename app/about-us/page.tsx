@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { IMAGES, waLink } from '@/lib/momentia-data';
-import { SafeImage } from '@/components/SafeImage';
-import { QuoteForm } from '@/components/QuoteForm';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { IMAGES } from '@/lib/momentia-data';
+import { PageHero } from '@/components/PageHero';
+import { Accent, ButtonLink, Photo, PlanSection, PullQuote, Section, SectionHead, Steps } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
   title: 'About Us — THE MOMENTIA',
@@ -44,212 +41,58 @@ const PROCESS_CARDS = [
 
 export default function AboutUsPage() {
   return (
-    <div className="pt-20">
-      {/* 1. Magazine Story Hero */}
-      <section className="relative overflow-hidden bg-warm-white py-section-lg border-b border-soft-gold/35">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -left-24 w-[520px] h-[520px] max-w-none mix-blend-multiply opacity-35 z-0"
-        >
-          <SafeImage
-            src={IMAGES.blossom_corner_branch}
-            alt=""
-            fill
-            sizes="520px"
-            ariaHidden
-            className="object-contain"
+    <div>
+      <PageHero
+        image={IMAGES.blossom_hero_family}
+        imageAlt="Multi-generational Indian family celebrating together"
+        crumb="About Us"
+        eyebrow="A small studio in Greater Noida West"
+        title={<>Celebrate without the <Accent light>checklist.</Accent></>}
+        subtitle="Quiet craft for birthdays, anniversaries, baby showers, weddings & family gatherings — styled in your own home."
+        actions={<ButtonLink href="#plan" variant="light" arrow>Plan my celebration</ButtonLink>}
+      />
+
+      <Section tone="ivory" label="Our story">
+        <div className="grid gap-gutter-2xl lg:grid-cols-2 items-center">
+          <SectionHead
+            eyebrow="Why we started"
+            title={<>The best parties happen <Accent>at home.</Accent></>}
+            intro="We started The Momentia because hosts kept missing their own celebrations — answering vendor calls, fixing balloons, checking the cake. So we became the one team that handles all of it, quietly, before anyone arrives."
           />
+          <Photo src={IMAGES.blossom_editorial_hero} alt="Sunlit living room styled with pastel florals" ratio="aspect-[4/3]" sizes="(max-width: 1024px) 100vw, 50vw" />
         </div>
+      </Section>
 
-        <div className="relative z-10 container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg items-center">
-          <div className="col-span-12 lg:col-span-6 luxury-card rounded-card p-gutter-xl flex flex-col gap-gutter-md">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-gutter-xs font-body text-label-md text-rich-plum/80"
-            >
-              <Link href="/" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-rich-plum font-medium">About Us</span>
-            </nav>
-
-            <h1 className="font-headline font-light text-display-lg text-rich-plum text-balance">
-              <span className="block font-body text-label-md text-rich-plum/80 uppercase tracking-widest mb-gutter-sm">
-                The Momentia studio · our craft
-              </span>
-              We make moments <em className="italic font-normal text-warm-rosewood">stay.</em>
-            </h1>
-
-            <p className="font-body text-body-lg text-rich-plum/85">
-              Quiet craft for birthdays, anniversaries, baby showers, weddings &amp; family
-              gatherings.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-gutter-md">
-              <a
-                href="#final-quote"
-                className="h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847]"
-              >
-                Plan my celebration
-              </a>
-              <a
-                href={waLink("Hi The Momentia — I'd love to learn more about planning a celebration.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-sage-mist text-rich-plum px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#B2C2B6]"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <figure className="col-span-12 lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-soft-gold/40 shadow-lg bg-soft-linen">
-              <SafeImage
-                src={IMAGES.blossom_hero_family}
-                alt="Happy Indian family embracing"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="photo-champagne object-cover"
-              />
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      {/* 2. Values Trio */}
-      <section id="values" className="relative overflow-hidden bg-soft-linen py-section-lg">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -right-12 w-[920px] h-[920px] max-w-none mix-blend-multiply opacity-40 -scale-x-100 -scale-y-100 z-0"
-        >
-          <SafeImage
-            src={IMAGES.blossom_corner_branch}
-            alt=""
-            fill
-            sizes="920px"
-            ariaHidden
-            className="object-contain"
-          />
-        </div>
-
-        <div className="relative z-10 container-1200 px-gutter-lg flex flex-col gap-gutter-xl">
-          <h2 className="font-headline font-semibold text-display-md text-rich-plum">
-            Three values we <em className="italic font-normal text-warm-rosewood">live</em> by
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            {VALUES.map((val) => (
-              <article key={val.title} className="luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-soft-linen">
-                  <SafeImage
-                    src={val.image}
-                    alt={val.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="photo-champagne object-cover"
-                  />
-                </div>
-                <h3 className="font-headline font-semibold text-title-lg text-rich-plum">
-                  {val.title}
-                </h3>
-                <p className="font-body text-body-md text-rich-plum/85">{val.detail}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-gutter-md bg-warm-white border border-soft-gold/45 rounded-card p-gutter-lg">
-            <p className="font-headline font-semibold text-headline-md text-rich-plum">
-              Celebrate without the checklist.
-            </p>
-            <a
-              href={waLink("Hi The Momentia — I'd love to plan an unhurried family gathering.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-11 inline-flex items-center gap-1.5 font-body text-label-lg text-rich-plum underline underline-offset-4 hover:text-warm-rosewood"
-            >
-              <span>Ask a planner on WhatsApp</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Full-Width Image Band */}
-      <section className="relative w-full h-80 overflow-hidden flex items-end">
-        <SafeImage
-          src={IMAGES.decor_family_reunion}
-          alt="Multi-generational Indian family celebrating together"
-          fill
-          sizes="100vw"
-          className="photo-champagne object-cover"
-        />
-        <div className="relative z-10 container-1200 px-gutter-lg pb-gutter-xl">
-          <p className="inline-block bg-warm-white border border-soft-gold/45 shadow-md rounded-card px-gutter-xl py-gutter-sm font-headline font-semibold text-display-md text-rich-plum">
-            Crafted around <em className="italic font-normal text-warm-rosewood">family</em> stories.
-          </p>
-        </div>
-      </section>
-
-      {/* 4. Four-Step Process */}
-      <section id="process" className="relative overflow-hidden bg-warm-white py-section-lg">
-        <div className="container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg">
-          {PROCESS_CARDS.map((step) => (
-            <div
-              key={step.num}
-              className="col-span-12 sm:col-span-6 md:col-span-3 luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-xs"
-            >
-              <span className="font-body text-label-md text-warm-rosewood uppercase tracking-widest tabular-nums">
-                {step.num}
-              </span>
-              <h3 className="font-headline font-semibold text-title-lg text-rich-plum">
-                {step.title}
-              </h3>
-              <p className="font-body text-body-md text-rich-plum/85">{step.detail}</p>
+      <Section tone="linen" label="Values">
+        <SectionHead eyebrow="What we believe" title={<>Three quiet <Accent>values</Accent></>} />
+        <div className="grid gap-gutter-lg md:grid-cols-3">
+          {VALUES.map((v) => (
+            <div key={v.title} className="rounded-card bg-warm-white overflow-hidden flex flex-col">
+              <Photo src={v.image} alt={v.alt} ratio="aspect-[4/3]" className="!rounded-none" sizes="(max-width: 768px) 100vw, 33vw" />
+              <div className="p-gutter-lg flex flex-col gap-1">
+                <h3 className="font-headline text-headline-md text-rich-plum">{v.title}</h3>
+                <p className="font-body text-body-md text-rich-plum/70">{v.detail}</p>
+              </div>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* 5. Founder's Studio Note + Start Your Celebration Form */}
-      <section id="final-quote" className="relative overflow-hidden bg-warm-white py-section-lg border-t border-soft-gold/30">
-        <div className="relative z-10 container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg items-start">
-          <div className="col-span-12 lg:col-span-5 luxury-card rounded-card p-gutter-xl flex flex-col justify-between gap-gutter-md bg-soft-linen/60 border border-soft-gold/60">
-            <div className="flex flex-col gap-gutter-sm">
-              <span className="font-body text-label-md text-warm-rosewood uppercase tracking-widest">
-                Founder&apos;s Studio Note &amp; Guarantee
-              </span>
-              <div className="w-12 h-px bg-soft-gold" aria-hidden="true" />
-              <blockquote className="font-headline italic font-normal text-headline-md text-rich-plum leading-relaxed pt-gutter-xs">
-                &ldquo;Every home we step into is treated with the quiet care we would give our own
-                family&apos;s table. We arrive early, light the candles ourselves, and never leave
-                until your room feels calm, luminous, and unmistakably yours.&rdquo;
-              </blockquote>
-            </div>
-            <div className="pt-gutter-md border-t border-soft-gold/40 flex flex-col gap-0.5">
-              <span className="font-headline italic font-semibold text-headline-md text-rich-plum">
-                The Momentia Atelier
-              </span>
-              <span className="font-body text-body-md text-rich-plum/80">
-                Sector 16B, Greater Noida West · 80-Minute Readiness Guarantee
-              </span>
-            </div>
-          </div>
+      <Section tone="ivory" label="How we work">
+        <SectionHead eyebrow="How we work" title={<>From first message to <Accent>first guest</Accent></>} />
+        <Steps steps={PROCESS_CARDS.map((p) => ({ title: p.title, detail: p.detail }))} />
+      </Section>
 
-          <div className="col-span-12 lg:col-span-7 luxury-card rounded-card p-gutter-xl flex flex-col gap-gutter-md">
-            <h2 className="font-headline font-semibold text-headline-lg text-rich-plum">
-              Start Your Celebration
-            </h2>
-            <p className="font-body text-body-md text-rich-plum/80">
-              One coordinator. No package lock-in.
-            </p>
-            <QuoteForm idPrefix="about-quote" layout="stacked" />
-          </div>
-        </div>
-      </section>
+      <Section tone="plum" label="Founder's note">
+        <PullQuote
+          light
+          quote="Every home we step into is treated with the quiet care we would give our own family's table."
+          by="Founder, The Momentia"
+          detail="Single-coordinator promise"
+        />
+      </Section>
+
+      <PlanSection idPrefix="about-plan" />
     </div>
   );
 }

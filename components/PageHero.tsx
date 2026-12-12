@@ -7,6 +7,8 @@ interface PageHeroProps {
   imageAlt: string;
   /** Breadcrumb label for the current page. */
   crumb: string;
+  /** Optional middle breadcrumb, e.g. Events. */
+  parent?: { label: string; href: string };
   eyebrow: string;
   title: ReactNode;
   subtitle?: string;
@@ -14,7 +16,7 @@ interface PageHeroProps {
 }
 
 /** Full-bleed photo hero used by the inner pages, matching the home and event pages. */
-export function PageHero({ image, imageAlt, crumb, eyebrow, title, subtitle, actions }: PageHeroProps) {
+export function PageHero({ image, imageAlt, crumb, parent, eyebrow, title, subtitle, actions }: PageHeroProps) {
   return (
     <section className="relative min-h-[58vh] flex flex-col justify-end pt-28 overflow-hidden bg-rich-plum">
       <SafeImage src={image} alt={imageAlt} fill priority sizes="100vw" className="photo-champagne object-cover hero-kenburns" />
@@ -26,6 +28,14 @@ export function PageHero({ image, imageAlt, crumb, eyebrow, title, subtitle, act
             Home
           </Link>
           <span aria-hidden="true">/</span>
+          {parent && (
+            <>
+              <Link href={parent.href} className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
+                {parent.label}
+              </Link>
+              <span aria-hidden="true">/</span>
+            </>
+          )}
           <span className="text-warm-white">{crumb}</span>
         </nav>
         <p className="font-body text-label-md text-soft-gold uppercase tracking-[0.2em]">{eyebrow}</p>

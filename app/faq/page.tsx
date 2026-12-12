@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { globalFaqJsonLd, pageMeta } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
-import { SITE, waLink } from '@/lib/momentia-data';
 import { FaqPageClient } from '@/components/FaqPageClient';
-import { QuoteForm } from '@/components/QuoteForm';
+import { Accent, PlanSection } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
   title: 'FAQ — THE MOMENTIA',
@@ -17,28 +16,7 @@ export default function FaqPage() {
     <div>
       <JsonLd data={globalFaqJsonLd} />
       <FaqPageClient />
-
-      {/* 3. Uniform CTA + Quote Form */}
-      <section id="faq-cta" className="bg-warm-white py-section-lg">
-        <div className="container-1200 px-gutter-lg">
-          <div className="luxury-card rounded-card p-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex flex-wrap items-end justify-between gap-gutter-md">
-              <div>
-                <h2 className="font-headline font-semibold text-headline-lg text-rich-plum">
-                  Speak directly with your coordinator
-                </h2>
-                <p className="font-body text-body-md text-rich-plum/80">
-                  One coordinator. No package lock-in.
-                </p>
-              </div>
-            </div>
-            <QuoteForm
-              idPrefix="faq-quote"
-              layout="4col"
-            />
-          </div>
-        </div>
-      </section>
+      <PlanSection idPrefix="faq-plan" title={<>Still wondering? <Accent light>Just ask us.</Accent></>} />
     </div>
   );
 }
