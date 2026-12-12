@@ -5,9 +5,9 @@ import { PageHero } from '@/components/PageHero';
 import { Accent, ButtonLink, Photo, PlanSection, PullQuote, Section, SectionHead, Steps } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'About Us — THE MOMENTIA',
+  title: 'About The Momentia | Home Celebration Studio in Greater Noida West',
   description:
-    'Discover the craft and philosophy behind The Momentia celebration studio in Greater Noida West, Delhi NCR.',
+    'A small celebration studio in Greater Noida West that decorates and runs birthdays, anniversaries and family functions at home across Noida and Delhi NCR.',
   path: '/about-us',
 });
 
@@ -43,6 +43,7 @@ export default function AboutUsPage() {
   return (
     <div>
       <PageHero
+        seoH1="Home celebration studio · Greater Noida West"
         image={IMAGES.blossom_hero_family}
         imageAlt="Multi-generational Indian family celebrating together"
         crumb="About Us"

@@ -5,9 +5,9 @@ import { FaqPageClient } from '@/components/FaqPageClient';
 import { Accent, PlanSection } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'FAQ — THE MOMENTIA',
+  title: 'Home Decoration FAQs — Price, Booking & Setup | The Momentia',
   description:
-    'Answers on home and private-venue styling, our 80-minute readiness guarantee, custom eggless cakes, pricing, and dedicated coordination.',
+    'Answers on birthday and event decoration at home: price, how early to book, setup time, eggless cakes, small flats and private venues in Greater Noida West.',
   path: '/faq',
 });
 

@@ -5,9 +5,9 @@ import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { GalleryClient } from '@/components/GalleryClient';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Gallery — THE MOMENTIA',
+  title: 'Home Party Decoration Ideas & Photos | The Momentia Gallery',
   description:
-    'Explore real home and private-venue celebrations styled by The Momentia across birthdays, anniversaries, baby showers, and family gatherings.',
+    'Real birthday, anniversary, baby shower and family party decoration setups done at homes in Greater Noida West and Noida. Find a look and get the same on WhatsApp.',
   path: '/gallery',
 });
 

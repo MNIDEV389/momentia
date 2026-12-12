@@ -4,9 +4,9 @@ import { OCCASIONS_DATA } from '@/lib/momentia-data';
 import { OccasionPageTemplate } from '@/components/OccasionPageTemplate';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Birthdays — THE MOMENTIA',
+  title: 'Birthday Decoration at Home in Greater Noida West & Noida | The Momentia',
   description:
-    'Bespoke birthday decor, artisanal buttercream cakes, candid portraits, and surprise keepsakes styled at home or private venue.',
+    'Birthday decoration at home with balloon arches, flowers, eggless custom cake, candid photos and a surprise. First birthdays, kids themes, 50th & 60th. From ₹8,983.',
   path: '/events/birthdays',
 });
 

@@ -9,9 +9,9 @@ import { OccasionExplorer, type ExplorerItem } from '@/components/OccasionExplor
 import { Accent, ButtonLink, Eyebrow, PlanSection, PullQuote, Section, SectionHead, TextLink } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'The Momentia — Home & Private-Venue Celebrations in Greater Noida West',
+  title: 'Birthday & Event Decoration at Home in Greater Noida West | The Momentia',
   description:
-    'Bespoke birthdays, anniversaries, baby showers and intimate weddings styled at home or a private venue in Greater Noida West, Delhi NCR. Ready 80 minutes before your first guest.',
+    'Birthday, anniversary and baby shower decoration at home in Greater Noida West & Noida. Decor, cake, candid photos and surprise — ready 80 minutes before guests. From ₹8,983.',
   path: '',
 });
 
@@ -67,10 +67,10 @@ export default function HomePage() {
         <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-dusty-rose/20 blur-3xl" aria-hidden="true" />
         <div className="relative container-1200 px-gutter-lg grid gap-gutter-2xl lg:grid-cols-[1.05fr_1fr] items-center">
           <div className="flex flex-col items-start gap-gutter-lg">
-            <Eyebrow>Home celebrations · Greater Noida West</Eyebrow>
-            <h1 className="font-headline font-light text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.02] tracking-[-0.02em] text-rich-plum text-balance">
+            <h1 className="font-body text-label-md uppercase tracking-[0.2em] text-warm-rosewood">Birthday &amp; event decoration at home · Greater Noida West</h1>
+            <p className="font-headline font-light text-[clamp(2.75rem,6vw,5.25rem)] leading-[1.02] tracking-[-0.02em] text-rich-plum text-balance">
               Your party. <Accent>Zero</Accent> tension.
-            </h1>
+            </p>
             <p className="font-body text-body-lg text-rich-plum/75 max-w-lg text-pretty">
               Birthdays, anniversaries, baby showers, family functions — we decorate your home, bring the cake, click the photos and set everything up 80 minutes before guests come. You just enjoy.
             </p>

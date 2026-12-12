@@ -27,6 +27,7 @@ export function FaqPageClient() {
     <>
       {/* 1. Compact Header + Category Tabs */}
       <PageHero
+        seoH1="Home decoration FAQs · price, booking & setup"
         image={IMAGES.blossom_detail_table}
         imageAlt="Pastel table setting with florals and place cards"
         crumb="FAQ"

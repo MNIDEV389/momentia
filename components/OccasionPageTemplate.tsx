@@ -7,6 +7,15 @@ import { PageHero } from '@/components/PageHero';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { Accent, ButtonLink, CheckList, Eyebrow, Photo, PhotoTile, PlanSection, Section, SectionHead } from '@/components/ui';
 
+const SEO_H1: Record<string, string> = {
+  "birthdays": "Birthday decoration at home · Greater Noida West",
+  "anniversaries": "Anniversary decoration at home · Greater Noida West",
+  "baby-showers": "Baby shower & Godh Bharai decoration · Greater Noida West",
+  "family-celebrations": "Family function & housewarming decoration · Greater Noida West",
+  "weddings": "Small wedding, haldi & mehendi decoration · Greater Noida West",
+  "corporate-dinners": "Corporate event & private dinner decoration · Noida"
+};
+
 export function OccasionPageTemplate({ config: c }: { config: OccasionConfig }) {
   const m = c.middleSection;
   const g = c.galleryImages;
@@ -30,6 +39,7 @@ export function OccasionPageTemplate({ config: c }: { config: OccasionConfig }) 
         parent={{ label: 'Events', href: '/events' }}
         crumb={c.breadcrumbLabel}
         eyebrow={c.eyebrow}
+        seoH1={SEO_H1[c.slug]}
         title={<>{c.headlineBefore}<Accent light>{c.headlineAccent}</Accent>{c.headlineAfter}</>}
         subtitle={c.subtitle}
         actions={

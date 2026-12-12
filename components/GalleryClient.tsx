@@ -66,6 +66,7 @@ export function GalleryClient() {
     <>
       {/* 1. Compact Header & Filter Tabs */}
       <PageHero
+        seoH1="Home party decoration ideas & photos"
         image={IMAGES.decor_balloon_arch}
         imageAlt="Pastel balloon and floral arch styled in a family living room"
         crumb="Gallery"

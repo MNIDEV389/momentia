@@ -4,9 +4,9 @@ import { OCCASIONS_DATA } from '@/lib/momentia-data';
 import { OccasionPageTemplate } from '@/components/OccasionPageTemplate';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Weddings — THE MOMENTIA',
+  title: 'Small Wedding, Haldi & Mehendi Decoration at Home | Greater Noida West',
   description:
-    'Intimate mandaps, Haldi, Mehendi, Sangeet, Engagement, and Reception celebrations shaped around your family.',
+    'Intimate wedding, haldi, mehendi, roka and proposal decoration at home or a private venue in Greater Noida West, Noida and Delhi NCR.',
   path: '/events/weddings',
 });
 

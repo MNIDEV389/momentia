@@ -13,10 +13,12 @@ interface PageHeroProps {
   title: ReactNode;
   subtitle?: string;
   actions?: ReactNode;
+  /** Keyword H1 for search; when set, the eyebrow becomes the H1 and the title a large paragraph. */
+  seoH1?: string;
 }
 
 /** Full-bleed photo hero used by the inner pages, matching the home and event pages. */
-export function PageHero({ image, imageAlt, crumb, parent, eyebrow, title, subtitle, actions }: PageHeroProps) {
+export function PageHero({ image, imageAlt, crumb, parent, eyebrow, title, subtitle, actions, seoH1 }: PageHeroProps) {
   return (
     <section className="relative min-h-[58vh] flex flex-col justify-end pt-28 overflow-hidden bg-rich-plum">
       <SafeImage src={image} alt={imageAlt} fill priority sizes="100vw" className="photo-champagne object-cover hero-kenburns" />
@@ -38,10 +40,16 @@ export function PageHero({ image, imageAlt, crumb, parent, eyebrow, title, subti
           )}
           <span className="text-warm-white">{crumb}</span>
         </nav>
-        <p className="font-body text-label-md text-soft-gold uppercase tracking-[0.2em]">{eyebrow}</p>
-        <h1 className="hero-heading-shadow font-headline font-light text-display-lg text-warm-white text-balance max-w-2xl">
-          {title}
-        </h1>
+        {seoH1 ? (
+          <h1 className="font-body text-label-md text-soft-gold uppercase tracking-[0.2em]">{seoH1}</h1>
+        ) : (
+          <p className="font-body text-label-md text-soft-gold uppercase tracking-[0.2em]">{eyebrow}</p>
+        )}
+        {seoH1 ? (
+          <p className="hero-heading-shadow font-headline font-light text-display-lg text-warm-white text-balance max-w-2xl">{title}</p>
+        ) : (
+          <h1 className="hero-heading-shadow font-headline font-light text-display-lg text-warm-white text-balance max-w-2xl">{title}</h1>
+        )}
         {subtitle && (
           <p className="hero-body-shadow font-body text-body-lg text-warm-white/90 max-w-xl text-pretty">{subtitle}</p>
         )}

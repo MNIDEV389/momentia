@@ -6,9 +6,9 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { Accent, ButtonLink, Photo, PlanSection, PullQuote, Section, SectionHead, Steps } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Why Choose Us — THE MOMENTIA',
+  title: 'Why Choose The Momentia | Event Decorators in Greater Noida West',
   description:
-    'One dedicated coordinator, custom keepsake surprise, and everything styled 80 minutes before your first guest arrives.',
+    'One person handles decor, cake, photos and surprise. Your room is ready 80 minutes before guests, with a clear price and no fixed packages.',
   path: '/why-choose-us',
 });
 
@@ -75,6 +75,7 @@ export default function WhyChooseUsPage() {
   return (
     <div>
       <PageHero
+        seoH1="Event decorators in Greater Noida West"
         image={IMAGES.promise_coordinator}
         imageAlt="Momentia coordinator arranging florals and candles before guests arrive"
         crumb="Why Choose Us"

@@ -7,9 +7,9 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { Accent, Eyebrow, PlanSection, Section } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Contact — THE MOMENTIA',
+  title: 'Contact The Momentia | Event Decorator in Sector 16B, Greater Noida West',
   description:
-    'Share your celebration date or speak directly with a Momentia coordinator via WhatsApp or phone in Greater Noida West, Delhi NCR.',
+    'WhatsApp or call +91 93437 79264 to book birthday, anniversary or baby shower decoration at home in Greater Noida West. Open daily 9:30 AM – 8:30 PM.',
   path: '/contact',
 });
 
@@ -19,6 +19,7 @@ export default function ContactPage() {
   return (
     <div>
       <PageHero
+        seoH1="Contact our event decorators · Greater Noida West"
         image={IMAGES.card_milestones}
         imageAlt="Indian family celebrating together in pastel-styled living room"
         crumb="Contact"

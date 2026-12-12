@@ -4,9 +4,9 @@ import { OCCASIONS_DATA } from '@/lib/momentia-data';
 import { OccasionPageTemplate } from '@/components/OccasionPageTemplate';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Baby Showers — THE MOMENTIA',
+  title: 'Baby Shower & Godh Bharai Decoration in Greater Noida West | The Momentia',
   description:
-    'Godh Bharai rituals, pastel high teas, floral wooden cradles, and gentle blooms styled for the mother-to-be.',
+    'Baby shower and Godh Bharai decoration at home — floral seating, pastel decor, cake and photos, set up before guests arrive. Greater Noida West, Noida, Delhi NCR.',
   path: '/events/baby-showers',
 });
 

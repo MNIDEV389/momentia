@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { GLOBAL_FAQS, SITE } from '@/lib/momentia-data';
 
 // The live domain. Change it here once the real domain is confirmed.
-export const SITE_URL = 'https://themomentia.com';
+// Temporary: live Hostinger address. Change to the real domain when it is connected.
+export const SITE_URL = 'https://perennial-indigo-tarsier-16.hostingersite.com';
 
 export const OG_IMAGE = { url: '/og-default.jpg', width: 1200, height: 630, alt: 'The Momentia — quiet luxury celebrations' };
 

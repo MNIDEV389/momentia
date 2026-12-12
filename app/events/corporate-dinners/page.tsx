@@ -4,9 +4,9 @@ import { OCCASIONS_DATA } from '@/lib/momentia-data';
 import { OccasionPageTemplate } from '@/components/OccasionPageTemplate';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Corporate & Dinners — THE MOMENTIA',
+  title: 'Corporate Event & Private Dinner Decoration in Noida | The Momentia',
   description:
-    'Private dinner parties, executive hosting, launches, awards nights, and terrace team offsites styled cleanly.',
+    'Corporate dinners, office parties, launches and private dinner setups in Noida, Greater Noida West and Delhi NCR — decor, table styling and coordination.',
   path: '/events/corporate-dinners',
 });
 

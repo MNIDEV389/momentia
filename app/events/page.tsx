@@ -11,9 +11,9 @@ import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { Accent, ButtonLink, Eyebrow, Photo, PhotoTile, PlanSection, Section, SectionHead } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Events — THE MOMENTIA',
+  title: 'Party & Event Decoration Services in Greater Noida West | The Momentia',
   description:
-    'Birthdays, anniversaries, baby showers, family gatherings, intimate weddings, corporate events, and private dinners styled in quiet luxury.',
+    'Home decoration for birthdays, anniversaries, baby showers, family functions, small weddings and corporate dinners in Greater Noida West, Noida and Delhi NCR.',
   path: '/events',
 });
 
@@ -119,6 +119,7 @@ export default function EventsPage() {
   return (
     <div>
       <PageHero
+        seoH1="Party & event decoration · Greater Noida West"
         image={IMAGES.decor_balloon_arch}
         imageAlt="Pastel balloon and floral arch styled inside a sunlit living room"
         crumb="Events"
