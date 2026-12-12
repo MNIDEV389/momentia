@@ -171,7 +171,7 @@ export default function EventsPage() {
                 href="#final-quote"
                 className="h-12 inline-flex items-center justify-center bg-warm-white text-rich-plum border border-soft-gold/60 px-gutter-xl rounded-full font-body text-label-lg hover:bg-soft-linen"
               >
-                Plan My Celebration
+                Plan my celebration
               </a>
               <a
                 href={waLink("Hi The Momentia — I'd like to explore event options.")}
@@ -180,7 +180,7 @@ export default function EventsPage() {
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
               >
                 <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
-                <span>WhatsApp Us</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

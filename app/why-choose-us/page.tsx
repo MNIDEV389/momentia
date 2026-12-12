@@ -6,6 +6,7 @@ import { IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { QuoteForm } from '@/components/QuoteForm';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { PageHero } from '@/components/PageHero';
 
 export const metadata: Metadata = pageMeta({
   title: 'Why Choose Us — THE MOMENTIA',
@@ -68,68 +69,35 @@ const PILLARS = [
 
 export default function WhyChooseUsPage() {
   return (
-    <div className="pt-20">
+    <div>
       {/* 1. Centered Typographic Hero */}
-      <section className="relative overflow-hidden bg-warm-white py-section-lg border-b border-soft-gold/35">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -left-24 w-[520px] h-[520px] max-w-none mix-blend-multiply opacity-35 z-0"
-        >
-          <SafeImage
-            src={IMAGES.blossom_corner_branch}
-            alt=""
-            fill
-            sizes="520px"
-            ariaHidden
-            className="object-contain"
-          />
-        </div>
-
-        <div className="relative z-10 container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg">
-          <div className="col-span-12 lg:col-span-8 lg:col-start-3 luxury-card rounded-card p-gutter-2xl text-center flex flex-col items-center gap-gutter-md">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center justify-center gap-gutter-xs font-body text-label-md text-rich-plum/80"
+      <PageHero
+        image={IMAGES.promise_coordinator}
+        imageAlt="Momentia coordinator arranging florals and candles before guests arrive"
+        crumb="Why Choose Us"
+        eyebrow="One coordinator · ready early"
+        title={<>You host. We <em className="italic font-normal text-dusty-rose">handle.</em></>}
+        subtitle="One dedicated coordinator, a signature surprise, and every room styled 80 minutes before guests arrive."
+        actions={
+          <>
+            <a
+              href="#final-quote"
+              className="h-12 inline-flex items-center justify-center bg-warm-white text-rich-plum px-gutter-xl rounded-full font-body text-label-lg shadow-lg hover:bg-soft-linen"
             >
-              <Link href="/" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-rich-plum font-medium">Why Choose Us</span>
-            </nav>
-
-            <h1 className="font-headline font-light text-display-lg text-rich-plum text-balance">
-              <span className="block font-body text-label-md text-rich-plum/80 uppercase tracking-widest mb-gutter-sm">
-                One coordinator · ready early
-              </span>
-              You host. We <em className="italic font-normal text-warm-rosewood">handle.</em>
-            </h1>
-
-            <p className="font-body text-body-lg text-rich-plum/85 max-w-lg">
-              One dedicated coordinator, a signature surprise, and every room styled 80 minutes
-              before guests arrive.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-gutter-md">
-              <a
-                href="#final-quote"
-                className="h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847]"
-              >
-                Speak With a Planner
-              </a>
-              <a
-                href={waLink("Hi The Momentia — I'd like to speak with a planner.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-sage-mist text-rich-plum px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#B2C2B6]"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+              Plan my celebration
+            </a>
+            <a
+              href={waLink("Hi The Momentia — I'd like to speak with a planner.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-12 inline-flex items-center justify-center gap-gutter-xs text-warm-white px-gutter-md rounded-full font-body text-label-lg hover:bg-warm-white/10"
+            >
+              <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </>
+        }
+      />
 
       {/* 2. 80-Minute Readiness Timeline */}
       <section id="timeline-80" className="relative overflow-hidden bg-soft-linen py-section-lg">

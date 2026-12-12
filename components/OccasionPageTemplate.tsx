@@ -82,7 +82,7 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                WhatsApp Us
+                Chat on WhatsApp
               </a>
             </div>
           </div>

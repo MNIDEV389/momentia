@@ -91,7 +91,7 @@ export default function AboutUsPage() {
                 href="#final-quote"
                 className="h-12 inline-flex items-center justify-center bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847]"
               >
-                Speak With a Planner
+                Plan my celebration
               </a>
               <a
                 href={waLink("Hi The Momentia — I'd love to learn more about planning a celebration.")}
@@ -100,7 +100,7 @@ export default function AboutUsPage() {
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-sage-mist text-rich-plum px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#B2C2B6]"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp Us</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>

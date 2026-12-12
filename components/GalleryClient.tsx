@@ -6,6 +6,7 @@ import { Expand, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryItem, IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { PageHero } from '@/components/PageHero';
 
 const GALLERY_FILTERS = [
   { id: 'all', label: 'All' },
@@ -64,69 +65,43 @@ export function GalleryClient() {
   return (
     <>
       {/* 1. Compact Header & Filter Tabs */}
-      <section className="relative overflow-hidden bg-warm-white py-section-lg border-b border-soft-gold/35">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-16 -left-20 w-[520px] h-[520px] max-w-none mix-blend-multiply opacity-35 z-0"
-        >
-          <SafeImage
-            src={IMAGES.blossom_corner_branch}
-            alt=""
-            fill
-            sizes="520px"
-            ariaHidden
-            className="object-contain"
-          />
+      <PageHero
+        image={IMAGES.decor_balloon_arch}
+        imageAlt="Pastel balloon and floral arch styled in a family living room"
+        crumb="Gallery"
+        eyebrow="Decor archive · real setups"
+        title={<>Ideas you will <em className="italic font-normal text-dusty-rose">love.</em></>}
+        subtitle="Tap any setup to see it larger, then ask for the same look on WhatsApp."
+      />
+      <div className="bg-soft-linen border-b border-soft-gold/30">
+        <div className="container-1200 px-gutter-lg py-gutter-md">
+              <div
+                className="no-scrollbar flex gap-gutter-xs overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible -mx-1 px-1"
+                role="tablist"
+                aria-label="Filter Gallery"
+              >
+                {GALLERY_FILTERS.map((tab) => {
+                  const isSelected = activeFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveFilter(tab.id)}
+                      className={`shrink-0 h-11 px-gutter-md whitespace-nowrap rounded-full font-body text-label-md cursor-pointer ${
+                        isSelected
+                          ? 'bg-rich-plum text-warm-white'
+                          : 'bg-warm-white text-rich-plum border border-soft-gold/40 hover:border-soft-gold'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
         </div>
-
-        <div className="relative z-10 container-1200 px-gutter-lg grid grid-cols-12 gap-gutter-lg items-end">
-          <div className="col-span-12 lg:col-span-5 luxury-card rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-gutter-xs font-body text-label-md text-rich-plum"
-            >
-              <Link href="/" className="inline-flex items-center min-h-8 -my-1.5 hover:underline">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="font-medium">Gallery</span>
-            </nav>
-
-            <h1 className="font-headline font-light text-display-lg text-rich-plum text-balance">
-              <span className="block font-body text-label-md text-rich-plum uppercase tracking-widest mb-gutter-sm">
-                Decor archive · real setups
-              </span>
-              Ideas you will <em className="italic font-normal text-warm-rosewood">love.</em>
-            </h1>
-          </div>
-
-          <div
-            className="col-span-12 lg:col-span-7 flex flex-wrap lg:flex-nowrap lg:justify-end gap-gutter-xs"
-            role="tablist"
-            aria-label="Filter Gallery"
-          >
-            {GALLERY_FILTERS.map((tab) => {
-              const isSelected = activeFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`h-12 px-gutter-md whitespace-nowrap rounded-full font-body text-label-md cursor-pointer ${
-                    isSelected
-                      ? 'bg-rich-plum text-warm-white'
-                      : 'bg-warm-white text-rich-plum border border-soft-gold/40 hover:border-soft-gold'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      </div>
 
       {/* 2. Editorial Asymmetric Bento Gallery */}
       <section id="masonry" className="relative overflow-hidden bg-soft-linen py-section-lg">

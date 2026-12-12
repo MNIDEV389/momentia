@@ -27,11 +27,11 @@ Landscape photos at least 1920px wide work best; they are resized and converted 
 | `promise_coordinator` | real | app/about-us/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `promise_surprise` | real | app/about-us/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `blossom_hero_family` | real | app/about-us/page.tsx, app/contact/page.tsx, lib/momentia-data.ts |
-| `decor_balloon_arch` | real | app/contact/page.tsx, app/events/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
+| `decor_balloon_arch` | real | app/contact/page.tsx, app/events/page.tsx, app/why-choose-us/page.tsx, components/GalleryClient.tsx, lib/momentia-data.ts |
 | `decor_kids_fantasy` | real | lib/momentia-data.ts |
 | `decor_godh_bharai` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `decor_terrace_brunch` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `decor_baby_cradle` | real | lib/momentia-data.ts |
-| `blossom_detail_table` | real | lib/momentia-data.ts |
+| `blossom_detail_table` | real | components/FaqPageClient.tsx, lib/momentia-data.ts |
 | `wedding_haldi_mehendi` | real | lib/momentia-data.ts |
 | `wedding_sangeet_reception` | real | lib/momentia-data.ts |

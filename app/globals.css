@@ -243,3 +243,29 @@ html.overlay-open {
 html.overlay-open .wa-float {
   display: none;
 }
+
+/* Hero text sits at the bottom-left; darken from there. */
+.hero-bottom-scrim {
+  background:
+    linear-gradient(0deg, rgba(45, 27, 48, 0.92) 0%, rgba(45, 27, 48, 0.55) 45%, rgba(45, 27, 48, 0.15) 75%),
+    linear-gradient(90deg, rgba(45, 27, 48, 0.55) 0%, rgba(45, 27, 48, 0) 60%);
+}
+
+/* A very slow push-in on hero photos. */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.hero-kenburns {
+  animation: kenburns 18s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns { animation: none; }
+}
+
+/* Phones: keep page content clear of the sticky bottom bar. */
+@media (max-width: 639px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

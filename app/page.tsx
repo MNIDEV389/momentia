@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Clock, UserCheck, IndianRupee, MapPin } from 'lucide-react';
 import { IMAGES, LOOKBOOK_COLUMNS, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { HomeHighlightsClient } from '@/components/HomeHighlightsClient';
@@ -19,82 +19,97 @@ export const metadata: Metadata = pageMeta({
 export default function HomePage() {
   return (
     <div>
-      {/* STAGE 1: Cinematic 85vh Full-Bleed Dark-Vignette Hero + Bottom Floating 3-Pillar Strip */}
-      <section className="relative min-h-[85vh] flex flex-col justify-between pt-28 pb-gutter-xl overflow-hidden bg-rich-plum">
+      {/* Hero: one promise, quick paths by occasion, then plain facts */}
+      <section className="relative min-h-[88vh] flex flex-col justify-end pt-28 overflow-hidden bg-rich-plum">
         <SafeImage
           src={IMAGES.decor_memory_wall}
           alt="Intimate candlelit Indian home celebration with warm florals and family portraits"
           fill
           priority
           sizes="100vw"
-          className="photo-champagne object-cover object-center"
+          className="photo-champagne object-cover object-center hero-kenburns"
         />
-        <div className="absolute inset-0 hero-left-scrim" aria-hidden="true" />
+        <div className="absolute inset-0 hero-bottom-scrim" aria-hidden="true" />
 
-        <div className="relative z-10 container-1200 px-gutter-lg my-auto py-gutter-xl grid grid-cols-12 gap-gutter-lg items-center">
-          <div className="col-span-12 lg:col-span-7 flex flex-col items-start gap-gutter-lg">
-            <span className="bg-rich-plum/90 border border-soft-gold/60 inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full font-body text-label-md text-soft-gold uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5 text-soft-gold shrink-0" aria-hidden="true" />
-              <span>Currently booking for upcoming dates · One event per slot</span>
+        <div className="relative z-10 container-1200 px-gutter-lg pb-gutter-2xl">
+          <div className="max-w-2xl flex flex-col items-start gap-gutter-lg">
+            <span className="inline-flex items-center gap-gutter-xs font-body text-label-md text-soft-gold uppercase tracking-[0.2em]">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              Home &amp; private-venue celebrations · Greater Noida West
             </span>
 
             <h1 className="hero-heading-shadow font-headline font-light text-display-xl text-warm-white text-balance">
-              Be a guest at your own <em className="italic font-normal text-soft-linen">celebration.</em>
+              Your celebration, <em className="italic font-normal text-dusty-rose">handled.</em>
             </h1>
 
-            <p className="hero-body-shadow font-body text-body-lg text-warm-white max-w-xl text-pretty">
-              Bespoke home and private-venue celebrations in quiet luxury—custom florals, artisanal
-              cake, and candid portraits staged seamlessly before your first guest arrives.
+            <p className="hero-body-shadow font-body text-body-lg text-warm-white/90 max-w-xl text-pretty">
+              One coordinator designs and styles everything — florals, cake, candid photos — and has it
+              ready 80 minutes before your first guest. You just arrive.
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <div className="flex flex-wrap items-center gap-gutter-md">
               <a
                 href="#booking"
-                className="h-12 inline-flex items-center justify-center bg-warm-white text-rich-plum border border-soft-gold/60 px-gutter-xl rounded-full font-body text-label-lg hover:bg-soft-linen"
+                className="h-12 inline-flex items-center justify-center gap-2 bg-warm-white text-rich-plum px-gutter-xl rounded-full font-body text-label-lg shadow-lg hover:bg-soft-linen"
               >
-                Plan My Celebration
+                Plan my celebration
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 href={waLink("Hi The Momentia — I'd like to plan a celebration.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
+                className="h-12 inline-flex items-center justify-center gap-gutter-xs text-warm-white px-gutter-md rounded-full font-body text-label-lg hover:bg-warm-white/10"
               >
-                <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
-                <span>WhatsApp Us</span>
+                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
+
+            <nav aria-label="Plan by occasion" className="flex flex-wrap items-center gap-2 pt-gutter-sm">
+              <span className="font-body text-label-md text-warm-white/60 mr-1">Planning a</span>
+              {[
+                ['Birthday', '/events/birthdays'],
+                ['Baby shower', '/events/baby-showers'],
+                ['Anniversary', '/events/anniversaries'],
+                ['Wedding ritual', '/events/weddings'],
+                ['Corporate dinner', '/events/corporate-dinners'],
+              ].map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="min-h-9 inline-flex items-center px-3.5 rounded-full border border-warm-white/35 bg-warm-white/5 backdrop-blur-sm font-body text-label-md text-warm-white hover:bg-warm-white/15 hover:border-warm-white/60"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
+      </section>
 
-        {/* Bottom Floating Glass 3-Pillar Strip */}
-        <div className="relative z-10 container-1200 px-gutter-lg pt-gutter-lg">
-          <div className="frosted-glass rounded-card px-gutter-xl py-gutter-md grid grid-cols-1 md:grid-cols-3 gap-gutter-lg divide-y md:divide-y-0 md:divide-x divide-soft-gold/40">
-            <div className="flex items-center gap-gutter-md pt-gutter-xs md:pt-0">
-              <span className="font-body text-label-md text-rich-plum uppercase tracking-widest tabular-nums">
-                01
-              </span>
-              <span className="font-headline font-semibold text-title-lg text-rich-plum">
-                One Accountable Coordinator
-              </span>
-            </div>
-            <div className="flex items-center gap-gutter-md pt-gutter-sm md:pt-0 md:pl-gutter-lg">
-              <span className="font-body text-label-md text-rich-plum uppercase tracking-widest tabular-nums">
-                02
-              </span>
-              <span className="font-headline font-semibold text-title-lg text-rich-plum">
-                Ready 80 Minutes Early
-              </span>
-            </div>
-            <div className="flex items-center gap-gutter-md pt-gutter-sm md:pt-0 md:pl-gutter-lg">
-              <span className="font-body text-label-md text-rich-plum uppercase tracking-widest tabular-nums">
-                03
-              </span>
-              <span className="font-headline font-semibold text-title-lg text-rich-plum">
-                Signature Keepsake Surprise
-              </span>
-            </div>
-          </div>
+      {/* Plain facts, no adjectives */}
+      <section aria-label="What you can count on" className="bg-warm-white border-b border-soft-gold/30">
+        <div className="container-1200 px-gutter-lg py-gutter-lg grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          {[
+            [UserCheck, 'One coordinator', 'From first call to last guest'],
+            [Clock, 'Ready 80 min early', 'Set up before anyone arrives'],
+            [IndianRupee, `From ${SITE.startingPrice}`, 'Single-sheet quote, no lock-in'],
+            [MapPin, 'Greater Noida West', 'Homes & venues across Delhi NCR'],
+          ].map(([Icon, title, sub]) => {
+            const I = Icon as typeof Clock;
+            return (
+              <div key={title as string} className="flex items-start gap-gutter-sm">
+                <span className="w-10 h-10 rounded-full bg-soft-linen border border-soft-gold/40 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <I className="w-[18px] h-[18px] text-warm-rosewood" />
+                </span>
+                <span className="flex flex-col">
+                  <span className="font-headline font-semibold text-title-lg text-rich-plum leading-tight">{title as string}</span>
+                  <span className="font-body text-label-md text-rich-plum/65">{sub as string}</span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       </section>
 

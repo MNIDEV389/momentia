@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function FaqPage() {
   return (
-    <div className="pt-20">
+    <div>
       <JsonLd data={globalFaqJsonLd} />
       <FaqPageClient />
 

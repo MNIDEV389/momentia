@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function GalleryPage() {
   return (
-    <div className="pt-20">
+    <div>
       <GalleryClient />
 
       {/* 3. Full-Width Photo Band */}
