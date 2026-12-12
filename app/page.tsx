@@ -153,6 +153,79 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Included in every celebration */}
+      <Section tone="ivory" label="Included in every celebration">
+        <SectionHead
+          eyebrow="One booking covers it all"
+          title={<>Everything in the room, <Accent>from one team.</Accent></>}
+          intro="No separate florist, baker, photographer or decorator to chase. These come with every celebration — you only choose the style."
+          action={<TextLink href="/why-choose-us">Why one team works better</TextLink>}
+        />
+        <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [IMAGES.blossom_detail_florals, 'Fresh florals & decor', 'Stems, linen, candles and backdrops proportioned to your room.'],
+            [IMAGES.blossom_detail_cake, 'Artisanal cake', 'Eggless botanical tiers, baked to order for your date.'],
+            [IMAGES.decor_dessert_table, 'Candid photographs', 'A discreet photographer catching the real moments.'],
+            [IMAGES.promise_surprise, 'A signature surprise', 'A keepsake reveal made for your guest of honour.'],
+          ].map(([src, t, d], i) => (
+            <div key={t} className="group flex flex-col gap-gutter-md">
+              <div className="relative aspect-[4/5] rounded-card overflow-hidden">
+                <SafeImage src={src} alt={t} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="photo-champagne object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-warm-white/90 flex items-center justify-center font-headline text-title-lg text-rich-plum">{i + 1}</span>
+              </div>
+              <h3 className="font-headline text-headline-md text-rich-plum">{t}</h3>
+              <p className="font-body text-body-md text-rich-plum/70 -mt-2">{d}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Price + promise */}
+      <section aria-label="Price and promise" className="pb-section-md lg:pb-section-lg">
+        <div className="container-1200 px-gutter-lg grid gap-gutter-lg lg:grid-cols-[1.4fr_1fr]">
+          <div className="rounded-[28px] bg-soft-linen p-gutter-xl lg:p-gutter-2xl flex flex-col gap-gutter-lg">
+            <Eyebrow>Honest pricing</Eyebrow>
+            <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
+              Intimate home celebrations from <Accent>{SITE.startingPrice}.</Accent>
+            </h2>
+            <p className="font-body text-body-lg text-rich-plum/75 max-w-xl">
+              No fixed packages. Your quote is built around three things, and you see every line before you say yes.
+            </p>
+            <div className="grid gap-gutter-md sm:grid-cols-3">
+              {[
+                ['Guests', 'Ten family members or a hundred friends.'],
+                ['Space', 'Living room, terrace, or a private venue.'],
+                ['Extras', 'Cake tiers, photo hours, catering — only if you want.'],
+              ].map(([t, d]) => (
+                <div key={t} className="border-t border-rich-plum/15 pt-gutter-md flex flex-col gap-1">
+                  <h3 className="font-headline text-headline-md text-rich-plum">{t}</h3>
+                  <p className="font-body text-body-md text-rich-plum/70">{d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-gutter-sm">
+              <ButtonLink href="#plan" arrow>Get my free quote</ButtonLink>
+              <a href={waLink('Hi The Momentia — could you share a rough price for my celebration?')} target="_blank" rel="noopener noreferrer" className="h-12 inline-flex items-center gap-2 px-5 rounded-full font-body text-label-lg text-rich-plum hover:bg-rich-plum/5">
+                <WhatsAppIcon className="w-[18px] h-[18px] text-[#25D366]" /> Ask a rough price
+              </a>
+            </div>
+          </div>
+          <div className="relative rounded-[28px] overflow-hidden bg-rich-plum text-warm-white p-gutter-xl lg:p-gutter-2xl flex flex-col gap-gutter-md min-h-[380px]">
+            <SafeImage src={IMAGES.promise_coordinator} alt="" ariaHidden fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover opacity-25" />
+            <div className="relative flex flex-col gap-gutter-md h-full">
+              <Eyebrow light>Our promise</Eyebrow>
+              <p className="font-headline text-[4.5rem] leading-none text-soft-gold">80<span className="text-headline-lg"> min</span></p>
+              <h2 className="font-headline font-light text-headline-lg">Your room is ready before your first guest. Every time.</h2>
+              <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85 mt-auto">
+                <li>✓ Mood board within 24 hours</li>
+                <li>✓ One coordinator, start to finish</li>
+                <li>✓ Clean pack-down after</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonial */}
       <Section tone="ivory" label="What hosts say">
         <div className="flex flex-col items-center text-center [&_figure]:items-center [&_figcaption]:justify-center">

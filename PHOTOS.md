@@ -11,9 +11,9 @@ Landscape photos at least 1920px wide work best; they are resized and converted 
 | `blossom_corner_branch` | real | components/FaqPageClient.tsx, components/GalleryClient.tsx |
 | `decor_memory_wall` | real | app/events/page.tsx, app/page.tsx, lib/momentia-data.ts |
 | `blossom_editorial_hero` | real | app/about-us/page.tsx |
-| `blossom_detail_florals` | real | app/events/page.tsx, lib/momentia-data.ts |
-| `decor_dessert_table` | real | lib/momentia-data.ts |
-| `blossom_detail_cake` | real | app/about-us/page.tsx, lib/momentia-data.ts |
+| `blossom_detail_florals` | real | app/events/page.tsx, app/page.tsx, lib/momentia-data.ts |
+| `decor_dessert_table` | real | app/page.tsx, lib/momentia-data.ts |
+| `blossom_detail_cake` | real | app/about-us/page.tsx, app/page.tsx, lib/momentia-data.ts |
 | `card_birthdays` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `card_anniversaries` | real | lib/momentia-data.ts |
 | `card_baby_showers` | real | lib/momentia-data.ts |
@@ -25,7 +25,7 @@ Landscape photos at least 1920px wide work best; they are resized and converted 
 | `proposal_setup` | real | app/events/page.tsx, lib/momentia-data.ts |
 | `promise_venue` | real | app/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `promise_coordinator` | real | app/about-us/page.tsx, app/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
-| `promise_surprise` | real | app/about-us/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
+| `promise_surprise` | real | app/about-us/page.tsx, app/page.tsx, app/why-choose-us/page.tsx, lib/momentia-data.ts |
 | `blossom_hero_family` | real | app/about-us/page.tsx, app/page.tsx, lib/momentia-data.ts |
 | `decor_balloon_arch` | real | app/events/page.tsx, app/page.tsx, app/why-choose-us/page.tsx, components/GalleryClient.tsx, lib/momentia-data.ts |
 | `decor_kids_fantasy` | real | lib/momentia-data.ts |
