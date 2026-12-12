@@ -1,19 +1,21 @@
-# Builds the static site on every push to main and publishes the result
-# (the contents of out/) to the `hostinger` branch. In Hostinger hPanel,
+# Builds the static site and publishes out/ to a ready-to-serve branch:
+#   main     -> `hostinger`          (the live site)
+#   redesign -> `hostinger-preview`  (a private preview, hidden from search)
+# The preview publishes the result to the `hostinger-preview` branch instead of `hostinger`. In Hostinger hPanel,
 # point Git deployment at that branch: it holds ready-to-serve files,
 # including .htaccess, so no build runs on the server.
 name: Build for Hostinger
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: hostinger
+  group: hostinger-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -27,12 +29,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Publish out/ to the hostinger branch
+        env:
+          NEXT_PUBLIC_PREVIEW: ${{ github.ref_name == 'main' && '0' || '1' }}
+      - name: Publish out/ to the hostinger (or hostinger-preview) branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
-          publish_branch: hostinger
+          publish_branch: ${{ github.ref_name == 'main' && 'hostinger' || 'hostinger-preview' }}
           force_orphan: true
           enable_jekyll: true
           commit_message: "Build from"

@@ -23,6 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(process.env.NEXT_PUBLIC_PREVIEW === '1' ? { robots: { index: false, follow: false } } : {}),
   title: `${SITE.short} — Quiet Luxury Celebrations`,
   description: SITE.description,
   icons: {
