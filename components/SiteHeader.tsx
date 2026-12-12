@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone } from 'lucide-react';
 import { IMAGES, SITE } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 
@@ -199,7 +199,7 @@ export function SiteHeader() {
             href="/contact"
             className="min-h-11 min-w-11 inline-flex items-center justify-center gap-gutter-sm bg-rich-plum text-warm-white px-3 sm:px-gutter-lg py-gutter-sm rounded-full font-body text-label-lg hover:bg-[#422847] whitespace-nowrap shrink-0"
           >
-            <MessageCircle className="w-4 h-4 text-dusty-rose shrink-0" aria-hidden="true" />
+            <Phone className="w-4 h-4 text-dusty-rose shrink-0" aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">Contact</span>
           </Link>
 

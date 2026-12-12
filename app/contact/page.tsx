@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { ContactFormClient } from '@/components/ContactFormClient';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'Contact — THE MOMENTIA',
@@ -117,7 +118,7 @@ export default function ContactPage() {
               className="w-14 h-14 rounded-full bg-sage-mist text-rich-plum flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
-              <MessageCircle className="w-6 h-6" />
+              <WhatsAppIcon className="w-6 h-6" />
             </span>
           </a>
 

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Facebook, Instagram, Linkedin, Share2, Youtube } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export function SiteFooter() {
   return (
@@ -177,8 +178,9 @@ export function SiteFooter() {
               href={waLink("Hi The Momentia — I'd like to plan a celebration.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body text-body-md text-soft-gold hover:underline underline-offset-4"
+              className="inline-flex items-center gap-gutter-xs font-body text-body-md text-soft-gold hover:underline underline-offset-4"
             >
+              <WhatsAppIcon className="w-4 h-4" />
               WhatsApp Concierge
             </a>
           </div>

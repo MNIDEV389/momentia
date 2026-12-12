@@ -6,6 +6,7 @@ import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import { SafeImage } from '@/components/SafeImage';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { QuoteForm } from '@/components/QuoteForm';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 interface OccasionPageTemplateProps {
   config: OccasionConfig;
@@ -78,8 +79,9 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
                 href={waLink(`Hi The Momentia — I'd like to plan ${config.breadcrumbLabel}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-12 inline-flex items-center justify-center bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
+                className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
               >
+                <WhatsAppIcon className="w-4 h-4" />
                 WhatsApp Us
               </a>
             </div>
@@ -158,6 +160,7 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
               rel="noopener noreferrer"
               className="min-h-11 inline-flex items-center gap-1.5 font-body text-label-lg text-rich-plum underline underline-offset-4 hover:opacity-75 whitespace-nowrap"
             >
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Ask a planner on WhatsApp</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -330,7 +333,7 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
             </a>
           </div>
 
-          <div className="grid grid-cols-12 gap-gutter-lg items-start">
+          <div className="grid grid-cols-12 gap-gutter-lg items-start lg:items-stretch">
             {/* 3 Detail Frames (Left) */}
             <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg">
               <figure className="overflow-hidden rounded-media border border-soft-gold/60 shadow-md bg-warm-white">
@@ -371,8 +374,8 @@ export function OccasionPageTemplate({ config }: OccasionPageTemplateProps) {
             </div>
 
             {/* 1 Large Hero Feature Slide (Right, above blossom) */}
-            <figure className="col-span-12 lg:col-span-7 overflow-hidden rounded-media border border-soft-gold/60 shadow-lg bg-warm-white">
-              <div className="relative aspect-[16/10] overflow-hidden">
+            <figure className="col-span-12 lg:col-span-7 flex flex-col overflow-hidden rounded-media border border-soft-gold/60 shadow-lg bg-warm-white">
+              <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[420px] overflow-hidden">
                 <SafeImage
                   src={config.galleryImages.featureRight.src}
                   alt={config.galleryImages.featureRight.alt}

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { QuoteForm } from '@/components/QuoteForm';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'About Us — THE MOMENTIA',
@@ -98,7 +99,7 @@ export default function AboutUsPage() {
                 rel="noopener noreferrer"
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-sage-mist text-rich-plum px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#B2C2B6]"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>WhatsApp Us</span>
               </a>
             </div>

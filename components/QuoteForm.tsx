@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { ENQUIRY_OCCASIONS, SITE, waLink } from '@/lib/momentia-data';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 interface QuoteFormProps {
   idPrefix?: string;
@@ -198,7 +199,7 @@ export function QuoteForm({
             rel="noopener noreferrer"
             className="h-11 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-rich-plum text-warm-white px-gutter-lg font-body text-label-md uppercase tracking-widest shrink-0 whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
             <span>Open WhatsApp again</span>
           </a>
         </div>
@@ -220,7 +221,7 @@ export function WhatsAppSubmit({ className = '' }: { className?: string }) {
       type="submit"
       className={`h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-[#422847] cursor-pointer ${className}`}
     >
-      <MessageCircle className="w-5 h-5 text-dusty-rose" aria-hidden="true" />
+      <WhatsAppIcon className="w-5 h-5 text-dusty-rose" />
       <span>Enquire on WhatsApp</span>
     </button>
   );

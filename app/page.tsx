@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { IMAGES, LOOKBOOK_COLUMNS, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { HomeHighlightsClient } from '@/components/HomeHighlightsClient';
 import { ProcessStepper } from '@/components/ProcessStepper';
 import { QuoteForm } from '@/components/QuoteForm';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'The Momentia — Home & Private-Venue Celebrations in Greater Noida West',
@@ -59,7 +60,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
               >
-                <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
+                <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
                 <span>WhatsApp Us</span>
               </a>
             </div>

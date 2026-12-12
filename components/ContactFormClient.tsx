@@ -1,9 +1,10 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { ENQUIRY_OCCASIONS, SITE, waLink } from '@/lib/momentia-data';
 import { WhatsAppSubmit } from '@/components/QuoteForm';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 function normalizeIndianMobile(raw: string): string | null {
   const digits = raw.replace(/\D/g, '');
@@ -177,7 +178,7 @@ export function ContactFormClient() {
             rel="noopener noreferrer"
             className="min-h-11 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-rich-plum text-warm-white px-gutter-lg py-gutter-xs font-body text-label-md uppercase tracking-widest hover:bg-[#422847] shrink-0 whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
             <span>Open WhatsApp again</span>
           </a>
         </div>

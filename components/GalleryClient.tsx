@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Expand, MessageCircle, X } from 'lucide-react';
+import { Expand, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryItem, IMAGES, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 const GALLERY_FILTERS = [
   { id: 'all', label: 'All' },
@@ -227,7 +228,7 @@ export function GalleryClient() {
                   rel="noopener noreferrer"
                   className="min-h-11 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-rich-plum text-warm-white px-gutter-lg py-gutter-xs font-body text-label-md hover:bg-[#422847]"
                 >
-                  <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
+                  <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
                   <span>Enquire About This Look</span>
                 </a>
               </div>

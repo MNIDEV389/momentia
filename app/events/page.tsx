@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { IMAGES, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { QuoteForm } from '@/components/QuoteForm';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 export const metadata: Metadata = pageMeta({
   title: 'Events — THE MOMENTIA',
@@ -178,7 +179,7 @@ export default function EventsPage() {
                 rel="noopener noreferrer"
                 className="h-12 inline-flex items-center justify-center gap-gutter-xs bg-rich-plum/60 border border-warm-white/80 text-warm-white px-gutter-xl rounded-full font-body text-label-lg hover:bg-rich-plum/85"
               >
-                <MessageCircle className="w-4 h-4 text-dusty-rose" aria-hidden="true" />
+                <WhatsAppIcon className="w-4 h-4 text-dusty-rose" />
                 <span>WhatsApp Us</span>
               </a>
             </div>
