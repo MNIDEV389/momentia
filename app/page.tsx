@@ -4,6 +4,7 @@ import { Clock, IndianRupee, MapPin, Sparkles, UserCheck, Gift, Camera, Flower2 
 import { pageMeta } from '@/lib/seo';
 import { GALLERY_ITEMS, HIGHLIGHT_CARDS, IMAGES, LOOKBOOK_COLUMNS, PROCESS_STEPS, SITE, waLink } from '@/lib/momentia-data';
 import { SafeImage } from '@/components/SafeImage';
+import { FaqAccordion } from '@/components/FaqAccordion';
 import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import {
   Accent,
@@ -16,6 +17,7 @@ import {
   Section,
   SectionHead,
   TextLink,
+  WhatsAppButton,
 } from '@/components/ui';
 
 export const metadata: Metadata = pageMeta({
@@ -120,12 +122,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 2b. The story: the host who misses her own party */}
+      <Section tone="ivory" label="Why we exist">
+        <div className="grid gap-gutter-2xl lg:grid-cols-[1.1fr_0.9fr] items-center">
+          <div className="flex flex-col gap-gutter-lg max-w-xl">
+            <Eyebrow>Sound familiar?</Eyebrow>
+            <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
+              It&rsquo;s your mother&rsquo;s 60th. You spend it <Accent>on the phone.</Accent>
+            </h2>
+            <div className="flex flex-col gap-gutter-md font-body text-body-lg text-rich-plum/80">
+              <p>
+                The florist is running late. The baker wants the address again. The balloons are the wrong shade, and the
+                photographer hasn&rsquo;t replied. Guests ring the bell while you&rsquo;re still taping the backdrop.
+              </p>
+              <p>
+                By the time the cake is cut, you&rsquo;ve missed the part you planned it all for — the look on her face.
+              </p>
+              <p className="font-headline italic text-headline-md text-rich-plum">
+                We started The Momentia so that never happens to you.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-gutter-md">
+            <div className="rounded-card bg-soft-linen p-gutter-lg flex flex-col gap-gutter-sm">
+              <span className="font-body text-label-md uppercase tracking-[0.18em] text-rich-plum/50">The usual way</span>
+              <ul className="flex flex-col gap-2 font-body text-body-md text-rich-plum/60">
+                <li>4–5 vendors to chase</li>
+                <li>Setup while guests arrive</li>
+                <li>Surprise quietly dropped</li>
+                <li>Add-on fees at the end</li>
+                <li>You clean up at midnight</li>
+              </ul>
+            </div>
+            <div className="rounded-card bg-rich-plum text-warm-white p-gutter-lg flex flex-col gap-gutter-sm">
+              <span className="font-body text-label-md uppercase tracking-[0.18em] text-soft-gold">With us</span>
+              <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85">
+                <li>One coordinator</li>
+                <li>Ready 80 min early</li>
+                <li>Surprise included</li>
+                <li>One-page quote, upfront</li>
+                <li>We pack down, you rest</li>
+              </ul>
+            </div>
+            <a href="#plan" className="col-span-2 font-body text-label-lg text-warm-rosewood underline underline-offset-[6px] decoration-soft-gold min-h-11 inline-flex items-center">
+              Give me the second column →
+            </a>
+          </div>
+        </div>
+      </Section>
+
       {/* 3. Occasions */}
       <Section tone="ivory" id="occasions">
         <SectionHead
           eyebrow="What we celebrate"
           title={<>Pick your <Accent>occasion</Accent></>}
-          intro="Each one is styled for your room, your guest list and your family's rhythm — never a template."
+          intro="Tap the one you are planning to see real setups, what is included and what it costs."
           action={<TextLink href="/events">All occasions</TextLink>}
         />
         <div className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
@@ -182,6 +233,7 @@ export default function HomePage() {
         <SectionHead
           eyebrow="How it works"
           title={<>Four steps. <Accent>Zero</Accent> vendor calls.</>}
+          intro="From your first WhatsApp message to the last guest leaving — this is the whole process."
           action={<ButtonLink href="#plan" variant="outline" arrow>Start step one</ButtonLink>}
         />
         <ol className="grid gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
@@ -193,6 +245,31 @@ export default function HomePage() {
                 <h3 className="font-headline text-headline-md text-rich-plum">{s.title}</h3>
                 <p className="font-body text-body-md text-rich-plum/70">{s.description}</p>
               </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* 5b. Your day, hour by hour */}
+      <Section tone="plum" label="Your day with us">
+        <SectionHead
+          light
+          eyebrow="On the day"
+          title={<>What <Accent light>your</Accent> evening actually looks like</>}
+          intro="You get dressed. We do everything else. Here is a typical 7 PM celebration."
+        />
+        <ol className="grid gap-gutter-lg md:grid-cols-2 lg:grid-cols-4">
+          {[
+            ['4:30 PM', 'We arrive', 'Your coordinator and crew walk in with everything — florals, linen, candles, cake on ice.', 'You: getting ready'],
+            ['5:40 PM', 'The room is ready', 'Backdrop up, table set, candles placed, surprise hidden. Every corner checked.', 'You: a quiet cup of chai'],
+            ['7:00 PM', 'Guests arrive', 'The photographer is already shooting. The cake is chilled. Nobody needs you in the kitchen.', 'You: at the door, smiling'],
+            ['10:30 PM', 'We pack down', 'Every balloon, stem and tape mark leaves with us. Your living room is yours again.', 'You: on the sofa'],
+          ].map(([time, title, detail, you]) => (
+            <li key={time} className="rounded-card border border-warm-white/15 bg-warm-white/[0.04] p-gutter-lg flex flex-col gap-gutter-sm">
+              <span className="font-headline text-display-md text-soft-gold leading-none">{time}</span>
+              <h3 className="font-headline text-headline-md text-warm-white">{title}</h3>
+              <p className="font-body text-body-md text-warm-white/70 flex-1">{detail}</p>
+              <span className="font-body text-label-md text-dusty-rose">{you}</span>
             </li>
           ))}
         </ol>
@@ -232,6 +309,69 @@ export default function HomePage() {
               <span className="font-headline text-headline-md text-rich-plum -mt-1">{g.title}</span>
             </Link>
           ))}
+        </div>
+      </Section>
+
+      {/* 7b. Pricing honesty + promise */}
+      <Section tone="linen" label="Pricing and our promise">
+        <div className="grid gap-gutter-lg lg:grid-cols-3">
+          <div className="lg:col-span-2 rounded-card bg-warm-white p-gutter-xl flex flex-col gap-gutter-lg">
+            <Eyebrow>Straight talk on price</Eyebrow>
+            <h2 className="font-headline font-light text-display-md text-rich-plum text-balance">
+              Intimate home celebrations start at <Accent>{SITE.startingPrice}.</Accent>
+            </h2>
+            <p className="font-body text-body-lg text-rich-plum/75 max-w-2xl">
+              No packages to squeeze into. Your quote is built around three things — and you see every line before you say yes.
+            </p>
+            <div className="grid gap-gutter-md sm:grid-cols-3">
+              {[
+                ['Guests', 'Ten family members or a hundred friends — the setup is scaled to match.'],
+                ['Space', 'A living-room corner, a terrace, or a private venue we arrange.'],
+                ['Extras', 'Cake tiers, photography hours, catering — add only what you want.'],
+              ].map(([t, d]) => (
+                <div key={t} className="border-t border-rich-plum/15 pt-gutter-md flex flex-col gap-1">
+                  <h3 className="font-headline text-headline-md text-rich-plum">{t}</h3>
+                  <p className="font-body text-body-md text-rich-plum/70">{d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-gutter-sm">
+              <ButtonLink href="#plan" arrow>Get my free quote</ButtonLink>
+              <WhatsAppButton message="Hi The Momentia — could you share a rough price for my celebration?" label="Ask a rough price" />
+            </div>
+          </div>
+          <div className="rounded-card bg-rich-plum text-warm-white p-gutter-xl flex flex-col gap-gutter-md">
+            <Eyebrow light>Our promise</Eyebrow>
+            <h2 className="font-headline font-light text-headline-lg">Ready 80 minutes early. Every time.</h2>
+            <p className="font-body text-body-md text-warm-white/75">
+              If your room isn&rsquo;t ready before your first guest, your coordinator answers for it personally. That&rsquo;s the whole point of having one.
+            </p>
+            <ul className="flex flex-col gap-2 font-body text-body-md text-warm-white/85 mt-auto">
+              <li>✓ Mood board within 24 hours</li>
+              <li>✓ No advance until you approve the plan</li>
+              <li>✓ No package lock-in</li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* 7c. Objections */}
+      <Section tone="ivory" label="Before you ask">
+        <div className="grid gap-gutter-2xl lg:grid-cols-[1fr_1.4fr]">
+          <SectionHead
+            eyebrow="Before you ask"
+            title={<>The questions <Accent>everyone</Accent> asks first</>}
+            intro={<>Weekends fill up 1–3 weeks ahead, especially around festivals. If you have a date, <a href="#plan" className="underline decoration-soft-gold underline-offset-4">hold it now</a> — it&rsquo;s free.</>}
+          />
+          <FaqAccordion
+            items={[
+              { question: 'Our flat is small. Will it still look good?', answer: 'Yes — that is exactly what we design for. We measure your space from photos and proportion everything to your furniture and light, so it feels full, not crowded.' },
+              { question: 'Will you damage our walls or furniture?', answer: 'No. We use damage-free fixings, protect surfaces, and leave the room as we found it after pack-down.' },
+              { question: 'Can I see the plan before paying?', answer: 'Yes. You get a mood board and a single-page quote within 24 hours. Nothing is booked until you approve it.' },
+              { question: 'Is the cake really eggless?', answer: 'Every flavour can be made eggless, baked to order for your date.' },
+              { question: 'What if I only want decor, not the full package?', answer: 'There is no fixed package. Tell us what you need and the quote covers only that.' },
+            ]}
+          />
         </div>
       </Section>
 
